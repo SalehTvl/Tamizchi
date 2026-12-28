@@ -1,225 +1,205 @@
-import { Link } from 'react-router-dom';
-import {
-  Building2,
-  CheckCircle2,
-  FileText,
-  Hotel,
-  ShieldCheck,
-  Sparkles,
-  Store,
-  Users,
-} from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { formatCurrency } from '../utils/format';
+import { ButtonLink, Kicker } from '../components/ui/Primitives';
 
 export function ServicesPage() {
   const { lang, services } = useApp();
+  const DirectionalArrow = lang === 'fa' ? ArrowUpLeft : ArrowUpRight;
 
   usePageSeo({
-    titleFa: 'خدمات مبل‌شویی، قالیشویی، خوشخواب و قراردادهای سازمانی | تمیزچی',
-    titleEn: 'Residential & Commercial B2B Cleaning Services | TamizChi',
+    titleFa: 'خدمات مبل‌شویی، قالیشویی دستباف، خوشخواب و قراردادهای سازمانی | تمیزچی',
+    titleEn: 'Residential & Commercial B2B Cleaning Disciplines | TamizChi',
     descriptionFa:
       'شستشوی تخصصی مبلمان استیل و راحتی، فرش دستباف و ماشینی، خوشخواب، موکت و قراردادهای سازمانی هتل‌ها، تالارها، کافه‌ها و دفاتر اداری در تهران و کرج.',
     descriptionEn:
-      'On-site sofa, Persian rug, mattress, and moquette cleaning plus recurring B2B maintenance contracts for Tehran & Karaj hotels, offices, and banquet halls.',
+      'On-site sofa, Persian rug, mattress, and moquette extraction plus recurring B2B maintenance contracts for Tehran & Karaj hotels, offices, and banquet halls.',
     path: '/services',
     lang,
   });
 
-  const categories = [
+  const chapters = [
     {
+      num: '01',
       key: 'sofa',
-      titleFa: 'مبل‌شویی تخصصی در محل',
-      titleEn: 'On-Site Sofa & Upholstery Cleaning',
-      descFa: 'مناسب برای مبلمان استیل، راحتی، ال، چستر، پارچه‌های لینن، مخمل، شانل، مبل تخت‌خواب‌شو و صندلی ناهارخوری.',
-      descEn: 'Tailored extraction for classic, modern L-shaped, velvet, linen, bouclé sofas, sofa beds, and dining chairs.',
+      titleFa: 'مبل‌شویی و مراقبت پارچه‌های نفیس در محل',
+      titleEn: 'Upholstery & Delicate Sofa Extraction',
+      descFa:
+        'طراحی‌شده برای مبلمان راحتی، استیل، چستر، مبل‌های ال و تخت‌خواب‌شو با پارچه‌های لینن، بوکله، مخمل و شانل. استخراج همزمان رطوبت مانع نفوذ آب به اسفنج و چوب کلاف می‌شود.',
+      descEn:
+        'Engineered for linen, bouclé, velvet, classic wood-framed sofas, sofa beds, and dining chairs. Simultaneous vacuum recovery keeps inner foam and hardwood floors bone-dry.',
       img: '/images/hero-sofa.jpg',
-      bulletsFa: ['شوینده آلمانی با pH خنثی بدون آسیب به رنگ و بافت', 'مکش ۹۰٪ رطوبت بدون ریزش آب روی پارکت', 'ضدعفونی نانو و بوگیری عمیق الیاف'],
-      bulletsEn: ['German pH-neutral shampoos safe for delicate fabrics', '90% moisture extraction with zero floor mess', 'Optional nano-antibacterial deodorizing'],
+      specsFa: ['شوینده آلمانی با pH خنثی و بدون سفیدکننده', 'خشک شدن کنترل‌شده ۴ تا ۶ ساعته', 'بدون جابه‌جایی مبلمان یا چکه‌ریزی روی پارکت'],
+      specsEn: ['German pH-neutral non-bleaching solutions', 'Controlled 4–6 hour dry window', 'Zero furniture moving or floor moisture'],
     },
     {
+      num: '02',
       key: 'carpet',
-      titleFa: 'قالیشویی در محل (ماشینی و دستباف)',
-      titleEn: 'On-Site Machine & Handwoven Persian Rug Care',
-      descFa: 'شستشوی فرش‌های ماشینی، دستباف نفیس، ابریشم، گلیم و تابلوفرش بدون جابه‌جایی و با ضمانت عدم تداخل رنگ.',
-      descEn: 'Gentle on-site cleaning for machine-made carpets, silk/wool Persian rugs, kilims, and tapestries with pre-wash dye tests.',
+      titleFa: 'فرش دستباف، ابریشم و ماشینی در منزل',
+      titleEn: 'On-Site Persian Handwoven & Machine Rug Care',
+      descFa:
+        'پاک‌سازی فرش‌های نفیس دستباف، ابریشم، گل‌ابریشم، گلیم و فرش ماشینی دقیقاً در محل سکونت شما؛ همراه با تست اجباری ثبات رنگ پیش از شروع شستشو.',
+      descEn:
+        'Eliminate factory transport risks. Every handwoven Persian carpet undergoes a discreet colorfastness test before gentle low-moisture brushing and fringe brightening.',
       img: '/images/service-rug.jpg',
-      bulletsFa: ['تست ثبات رنگ پیش از شستشوی فرش دستباف', 'روشن‌سازی ریشه‌ها و رفع تیرگی مسیر تردد', 'مناسب آپارتمان‌ها بدون نیاز به جمع کردن خانه'],
-      bulletsEn: ['Mandatory colorfastness test for handwoven rugs', 'Fringe brightening & traffic-lane restoration', 'Zero pickup hassle — cleaned right in your apartment'],
+      specsFa: ['تست ثبات رنگ گیاهی پیش از اجرا', 'سفیدسازی و احیای ریشه‌ها در محل', 'تضمین کتبی سلامت چله و تار و پود'],
+      specsEn: ['Mandatory pre-wash vegetable dye test', 'On-site fringe brightening & grooming', 'Written warp & fiber integrity guarantee'],
     },
     {
+      num: '03',
       key: 'mattress',
-      titleFa: 'شستشو، لکه‌بری و ضدعفونی خوشخواب',
-      titleEn: 'Mattress Deep Cleaning & Sanitization',
-      descFa: 'پاک‌سازی کامل تشک خوشخواب یک‌نفره و دونفره از لکه‌های زردی، تعریق، مایت‌ها و عوامل حساسیت‌زا.',
-      descEn: 'Deep extraction of single and double mattresses removing moisture stains, odors, dust mites, and allergens.',
+      titleFa: 'شستشوی عمقی و بهداشت تشک خوشخواب',
+      titleEn: 'Mattress Deep Extraction & Allergen Hygiene',
+      descFa:
+        'استخراج کامل مایت‌های گردوغبار، آلرژن‌ها، بوی رطوبت و لکه‌های زرد قدیمی از تشک‌های یک‌نفره و دونفره با مواد کاملاً ضدحساسیت.',
+      descEn:
+        'Removes dust mites, allergens, moisture marks, and odors from single and double mattresses using nursery-safe hypoallergenic extraction.',
       img: '/images/service-mattress.jpg',
-      bulletsFa: ['ایمن برای اتاق کودک، نوزاد و افراد دارای آلرژی', 'گزینه لکه‌بری موضعی یا شستشوی کامل دوطرفه', 'خشک شدن کامل تا شب همان روز'],
-      bulletsEn: ['100% safe for nurseries, children & allergy sufferers', 'Spot stain treatment or full two-sided deep clean', 'Dry and ready to sleep on by evening'],
+      specsFa: ['ایمن برای اتاق کودک و افراد دارای حساسیت', 'پاک‌سازی دوطرفه در کمتر از ۶۰ دقیقه', 'خشک و آماده استفاده تا شب همان روز'],
+      specsEn: ['100% safe for nurseries & allergy sufferers', 'Two-sided extraction in under 60 minutes', 'Dry and ready to sleep on by evening'],
     },
   ];
 
-  const b2bVenues = [
-    { icon: Hotel, fa: 'هتل‌ها و هتل‌آپارتمان‌ها', en: 'Hotels & Boutique Suites' },
-    { icon: Sparkles, fa: 'تالارهای پذیرایی و مراسم', en: 'Banquet & Wedding Halls' },
-    { icon: Store, fa: 'کافه‌ها و رستوران‌ها', en: 'Cafes & Fine Dining' },
-    { icon: Building2, fa: 'دفاتر اداری و سالن کنفرانس', en: 'Corporate Offices & Halls' },
-    { icon: Users, fa: 'سینماها و سالن‌های همایش', en: 'Cinemas & Auditoriums' },
-    { icon: FileText, fa: 'فاکتور رسمی و قرارداد دوره‌ای', en: 'Official Invoicing & SLAs' },
+  const b2bSectors = [
+    { num: 'I', fa: 'هتل‌ها و مجموعه اقامتگاه‌های لوکس', en: 'Boutique & Five-Star Hotels' },
+    { num: 'II', fa: 'تالارهای پذیرایی و سالن‌های مراسم', en: 'Banquet & Event Venues' },
+    { num: 'III', fa: 'دفاتر مرکزی، بانک‌ها و اتاق‌های کنفرانس', en: 'Corporate Offices & Boardrooms' },
+    { num: 'IV', fa: 'کافه‌رستوران‌ها، سینماها و آمفی‌تئاترها', en: 'Fine Dining, Cafes & Auditoriums' },
   ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6">
-      <div className="max-w-3xl space-y-3">
-        <span className="text-xs font-semibold text-[var(--primary)]">
-          {lang === 'fa' ? 'خدمات خانگی و سازمانی' : 'RESIDENTIAL & COMMERCIAL SERVICES'}
-        </span>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+    <div className="mx-auto max-w-7xl space-y-20 px-4 py-12 sm:px-6 lg:py-16">
+      {/* Editorial Header */}
+      <div className="max-w-3xl space-y-4">
+        <Kicker>{lang === 'fa' ? 'فهرست تخصصی خدمات' : 'SERVICE SPECIFICATIONS'}</Kicker>
+        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
           {lang === 'fa'
-            ? 'خدمات تخصصی شستشو در محل با تجهیزات صنعتی'
-            : 'Industrial-Grade On-Site Cleaning Tailored to Every Fiber'}
+            ? 'مراقبت تخصصی پارچه و فرش در محل، با استاندارد هتلی'
+            : 'Hospitality-grade fabric & rug care, performed on-site'}
         </h1>
-        <p className="text-sm leading-7 text-[var(--muted-foreground)]">
+        <p className="text-sm leading-8 text-[var(--muted-foreground)] sm:text-[15px]">
           {lang === 'fa'
-            ? 'از مبلمان ظریف منزلتان تا قراردادهای ماهانه هتل‌ها و دفاتر اداری در تهران و کرج، هر سرویس با چک‌لیست کیفی اختصاصی و ضمانت ۴۸ ساعته اجرا می‌شود.'
-            : 'From delicate residential linen sofas to monthly contracts for hotels and corporate offices across Tehran & Karaj, every job follows a strict quality checklist.'}
+            ? 'از مبلمان لینن ظریف منزلتان تا قراردادهای شبانه هتل‌ها و دفاتر اداری در تهران و کرج؛ هر سرویس با پروتکل اختصاصی و ضمانت ۴۸ ساعته اجرا می‌شود.'
+            : 'From residential linen sofas to overnight maintenance contracts for Tehran & Karaj hotels and offices, every assignment follows a strict fiber-safe protocol.'}
         </p>
       </div>
 
-      {/* Category Showcases */}
-      <div className="space-y-8">
-        {categories.map((cat, idx) => {
-          const catItems = services.filter((s) => s.category === cat.key);
+      {/* Editorial Service Chapters */}
+      <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+        {chapters.map((ch, idx) => {
+          const catItems = services.filter((s) => s.category === ch.key);
           return (
-            <div
-              key={cat.key}
-              className="grid overflow-hidden rounded-3xl surface-card lg:grid-cols-12"
-            >
+            <section key={ch.key} className="grid gap-10 py-14 lg:grid-cols-12 lg:items-start">
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <img
-                  src={cat.img}
-                  alt={lang === 'fa' ? cat.titleFa : cat.titleEn}
-                  className="h-64 w-full object-cover lg:h-full"
-                />
+                <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--card)]">
+                  <img
+                    src={ch.img}
+                    alt={lang === 'fa' ? ch.titleFa : ch.titleEn}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
               </div>
-              <div className="flex flex-col justify-between space-y-6 p-6 sm:p-8 lg:col-span-7">
-                <div className="space-y-4">
-                  <h2 className="text-2xl font-bold">{lang === 'fa' ? cat.titleFa : cat.titleEn}</h2>
-                  <p className="text-xs leading-6 text-[var(--muted-foreground)] sm:text-sm">
-                    {lang === 'fa' ? cat.descFa : cat.descEn}
+
+              <div className="space-y-6 lg:col-span-7">
+                <div className="space-y-3">
+                  <span className="text-xs font-bold tracking-widest text-[var(--brass)] tabular-nums">
+                    {ch.num}
+                  </span>
+                  <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    {lang === 'fa' ? ch.titleFa : ch.titleEn}
+                  </h2>
+                  <p className="text-xs leading-7 text-[var(--muted-foreground)] sm:text-sm">
+                    {lang === 'fa' ? ch.descFa : ch.descEn}
                   </p>
-                  <ul className="space-y-2">
-                    {(lang === 'fa' ? cat.bulletsFa : cat.bulletsEn).map((b) => (
-                      <li key={b} className="flex items-center gap-2 text-xs font-medium">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--primary)]" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="space-y-3 border-t border-[var(--border)] pt-5">
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {catItems.slice(0, 4).map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs"
-                      >
-                        <span className="font-medium">{lang === 'fa' ? item.nameFa : item.nameEn}</span>
-                        <span className="shrink-0 font-bold text-[var(--primary)] tabular-nums">
-                          {formatCurrency(item.price, lang)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <Link
-                      to="/booking"
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]"
-                    >
-                      {lang === 'fa' ? 'رزرو آنلاین این خدمت' : 'Book This Service'}
-                    </Link>
-                    <Link
-                      to="/pricing"
-                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2.5 text-xs font-semibold hover:border-[var(--primary)]"
-                    >
-                      {lang === 'fa' ? 'محاسبه دقیق قیمت' : 'Open Calculator'}
-                    </Link>
-                  </div>
+                <ul className="grid gap-2 border-y border-[var(--border)] py-4 sm:grid-cols-3">
+                  {(lang === 'fa' ? ch.specsFa : ch.specsEn).map((sp) => (
+                    <li key={sp} className="text-xs font-medium leading-5 text-[var(--foreground)]">
+                      — {sp}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Hairline Rate Excerpt */}
+                <div className="divide-y divide-[var(--border)] rounded-2xl paper-panel">
+                  {catItems.slice(0, 4).map((item) => (
+                    <div key={item.id} className="flex items-center justify-between px-4 py-3 text-xs">
+                      <span className="font-medium">{lang === 'fa' ? item.nameFa : item.nameEn}</span>
+                      <span className="shrink-0 font-bold text-[var(--primary)] tabular-nums">
+                        {formatCurrency(item.price, lang)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <ButtonLink to="/booking" variant="primary" size="md">
+                    <span className="btn-label">
+                      {lang === 'fa' ? 'زمان‌بندی و رزرو' : 'Schedule Service'}
+                    </span>
+                    <DirectionalArrow className="size-3.5" />
+                  </ButtonLink>
+                  <ButtonLink to="/pricing" variant="outline" size="md">
+                    <span className="btn-label">
+                      {lang === 'fa' ? 'ماشین‌حساب تعرفه' : 'Tariff Calculator'}
+                    </span>
+                  </ButtonLink>
                 </div>
               </div>
-            </div>
+            </section>
           );
         })}
       </div>
 
-      {/* Commercial B2B Section */}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
+      {/* Commercial B2B Architectural Spread */}
+      <section className="rounded-[24px] bg-[var(--primary)] p-8 text-[var(--primary-foreground)] sm:p-12">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-[var(--accent-foreground)]">
-              <Building2 className="h-3.5 w-3.5" />
-              {lang === 'fa' ? 'واحد قراردادهای سازمانی (B2B)' : 'COMMERCIAL B2B CONTRACTS'}
-            </span>
-            <h2 className="text-2xl font-extrabold sm:text-3xl">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-75">
+              {lang === 'fa' ? 'واحد قراردادهای سازمانی (B2B)' : 'COMMERCIAL & HOSPITALITY B2B'}
+            </div>
+            <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">
               {lang === 'fa'
-                ? 'شستشوی دوره‌ای و شبانه برای هتل‌ها، تالارها و سازمان‌ها'
-                : 'Overnight & Recurring Care for Hotels, Halls & Offices'}
+                ? 'اعزام شبانه چندتیمی برای هتل‌ها، تالارها و دفاتر مرکزی'
+                : 'Overnight multi-crew maintenance for hotels, halls & offices'}
             </h2>
-            <p className="text-xs leading-7 text-[var(--muted-foreground)] sm:text-sm">
+            <p className="text-xs leading-7 opacity-85 sm:text-sm">
               {lang === 'fa'
-                ? 'تمیزچی با تیم اختصاصی سازمانی، امکان اعزام چند تیم همزمان در ساعات غیراداری (شبانه یا پنج‌شنبه و جمعه)، ۱۵٪ تخفیف خودکار برای موکت بالای ۲۰۰ متر مربع و صدور فاکتور رسمی را فراهم کرده است.'
-                : 'Our dedicated B2B teams operate overnight or on weekends with parallel crews, automatic 15% discounts on moquette over 200 m², and official corporate invoicing.'}
+                ? 'اجرای بی‌وقفه در ساعات غیراداری، تخفیف خودکار ۱۵٪ برای موکت بالای ۲۰۰ متر مربع، مدیر پروژه اختصاصی و صدور فاکتور رسمی شرکتی.'
+                : 'Zero disruption to your daytime operations, automatic 15% discount on moquette above 200 m², dedicated account manager, and official corporate tax invoicing.'}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to="/booking"
-                className="rounded-full bg-[var(--primary)] px-5 py-2.5 text-xs font-semibold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]"
-              >
-                {lang === 'fa' ? 'ثبت سفارش سازمانی' : 'Schedule Commercial Job'}
-              </Link>
-              <Link
+              <ButtonLink to="/booking" variant="light" size="md">
+                <span className="btn-label">
+                  {lang === 'fa' ? 'ثبت سفارش سازمانی' : 'Book Commercial Crew'}
+                </span>
+                <DirectionalArrow className="size-3.5" />
+              </ButtonLink>
+              <ButtonLink
                 to="/support"
-                className="rounded-full border border-[var(--border)] px-5 py-2.5 text-xs font-semibold hover:border-[var(--primary)]"
+                variant="outline"
+                size="md"
+                className="!border-white/30 !bg-transparent !text-white hover:!bg-white/10"
               >
-                {lang === 'fa' ? 'درخواست پیش‌فاکتور رسمی' : 'Request Formal Quote'}
-              </Link>
+                <span className="btn-label">
+                  {lang === 'fa' ? 'درخواست پیش‌فاکتور رسمی' : 'Request Formal Quote'}
+                </span>
+              </ButtonLink>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-6">
-            {b2bVenues.map((v) => {
-              const Icon = v.icon;
-              return (
-                <div
-                  key={v.en}
-                  className="flex flex-col items-start gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-foreground)]">
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <div className="text-xs font-semibold leading-5">
-                    {lang === 'fa' ? v.fa : v.en}
-                  </div>
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 sm:grid-cols-2 lg:col-span-6">
+            {b2bSectors.map((sec) => (
+              <div key={sec.num} className="bg-[var(--primary)] p-6">
+                <div className="font-editorial text-base italic opacity-70">{sec.num}</div>
+                <div className="mt-2 text-sm font-bold leading-6">
+                  {lang === 'fa' ? sec.fa : sec.en}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[var(--background)] px-5 py-4 text-xs">
-          <div className="flex items-center gap-2 font-medium">
-            <ShieldCheck className="h-4 w-4 text-[var(--primary)]" />
-            <span>
-              {lang === 'fa'
-                ? 'تمامی قراردادهای سازمانی شامل ضمانت کیفیت کتبی و مدیر پروژه اختصاصی هستند.'
-                : 'All B2B contracts include written quality guarantees and a dedicated account manager.'}
-            </span>
-          </div>
-          <a href="tel:+989127953251" className="font-bold text-[var(--primary)] tabular-nums">
-            09127953251
-          </a>
         </div>
       </section>
     </div>

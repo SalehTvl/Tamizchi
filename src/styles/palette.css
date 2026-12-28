@@ -1,103 +1,79 @@
-/* Refined oklch color system inspired by calm editorial & Scandinavian craft */
+/* Warm Editorial Palette — Alabaster Limewash, Travertine Stone & Deep Persian Cypress */
 :root,
 .tamizchi-theme {
   color-scheme: light;
-  --hue-rose: 12;
-  --hue-orange: 43;
-  --hue-amber: 75;
-  --hue-emerald: 155;
-  --hue-teal: 179;
-  --hue-sky: 226;
-  --hue-slate: 248;
 
-  --chroma-rose: 0.168;
-  --chroma-amber: 0.108;
-  --chroma-emerald: 0.108;
-  --chroma-teal: 0.084;
-  --chroma-sky: 0.085;
-  --chroma-slate: 0.022;
-
-  --theme-hue: 166;
-  --surface-chroma: 0.011;
-  --palette-strength: 0.96;
-  --chrome-hue: var(--hue-teal);
-  --chrome-chroma: var(--chroma-teal);
-
-  --page-l: 0.972;
-  --card-l: 0.998;
-  --subtle-l: 0.954;
-  --ink-l: 0.205;
-  --muted-ink-l: 0.455;
-  --stroke-l: 0.885;
-  --soft-l: 0.946;
-  --solid-l: 0.465;
-  --solid-ink-l: 0.994;
-  --color-ink-l: 0.315;
-  --ring-l: 0.52;
-
-  --background: oklch(var(--page-l) calc(var(--surface-chroma) * 0.65) var(--theme-hue));
-  --foreground: oklch(var(--ink-l) calc(var(--surface-chroma) * 0.6) var(--theme-hue));
-  --card: oklch(var(--card-l) 0 var(--theme-hue));
+  /* Warm organic surfaces (zero sterile blue-gray or clinical mint) */
+  --background: oklch(0.976 0.007 84);
+  --foreground: oklch(0.205 0.012 68);
+  --card: oklch(0.994 0.004 84);
   --card-foreground: var(--foreground);
-  --muted: oklch(var(--subtle-l) var(--surface-chroma) var(--theme-hue));
-  --muted-foreground: oklch(var(--muted-ink-l) var(--surface-chroma) var(--theme-hue));
-  --border: oklch(var(--stroke-l) var(--surface-chroma) var(--theme-hue));
-  --primary: oklch(var(--solid-l) calc(var(--chrome-chroma) * var(--palette-strength)) var(--chrome-hue));
-  --primary-hover: oklch(calc(var(--solid-l) - 0.045) calc(var(--chrome-chroma) * var(--palette-strength)) var(--chrome-hue));
-  --primary-foreground: oklch(var(--solid-ink-l) 0 var(--chrome-hue));
-  --accent: oklch(var(--soft-l) calc(var(--chrome-chroma) * 0.16) var(--chrome-hue));
-  --accent-foreground: oklch(var(--color-ink-l) calc(var(--chrome-chroma) * 0.64) var(--chrome-hue));
-  --ring: oklch(var(--ring-l) calc(var(--chrome-chroma) * 0.78) var(--chrome-hue));
+  --muted: oklch(0.946 0.011 80);
+  --muted-foreground: oklch(0.46 0.014 70);
+  --border: oklch(0.885 0.012 78);
 
-  --success: oklch(0.49 0.108 var(--hue-emerald));
-  --success-soft: oklch(0.945 0.025 var(--hue-emerald));
-  --success-ink: oklch(0.32 0.075 var(--hue-emerald));
+  /* Deep Persian Cypress & Warm Brass accents */
+  --primary: oklch(0.345 0.056 164);
+  --primary-hover: oklch(0.295 0.052 164);
+  --primary-foreground: oklch(0.985 0.005 84);
 
-  --warning: oklch(0.62 0.118 var(--hue-amber));
-  --warning-soft: oklch(0.955 0.028 var(--hue-amber));
-  --warning-ink: oklch(0.36 0.07 var(--hue-amber));
+  --accent: oklch(0.935 0.018 160);
+  --accent-foreground: oklch(0.285 0.052 164);
+  --brass: oklch(0.56 0.082 72);
+  --ring: oklch(0.42 0.058 164);
 
-  --destructive: oklch(0.51 0.165 var(--hue-rose));
-  --destructive-soft: oklch(0.95 0.028 var(--hue-rose));
-  --destructive-ink: oklch(0.36 0.11 var(--hue-rose));
+  /* Semantic status tokens — muted & editorial */
+  --success: oklch(0.45 0.085 156);
+  --success-soft: oklch(0.938 0.022 156);
+  --success-ink: oklch(0.30 0.062 156);
 
-  --info: oklch(0.5 0.09 var(--hue-sky));
-  --info-soft: oklch(0.95 0.02 var(--hue-sky));
-  --info-ink: oklch(0.34 0.06 var(--hue-sky));
+  --warning: oklch(0.58 0.105 74);
+  --warning-soft: oklch(0.948 0.026 76);
+  --warning-ink: oklch(0.36 0.068 72);
 
-  --glass-edge: color-mix(in oklch, var(--border) 74%, var(--primary));
-  --glass-glint: oklch(1 0 0 / 82%);
-  --glass-shadow: oklch(0.24 0.01 166 / 9%);
-  --glass-canvas: color-mix(in oklch, var(--background) 88%, var(--accent));
+  --destructive: oklch(0.49 0.145 20);
+  --destructive-soft: oklch(0.945 0.024 20);
+  --destructive-ink: oklch(0.35 0.10 20);
+
+  --info: oklch(0.46 0.065 225);
+  --info-soft: oklch(0.942 0.016 225);
+  --info-ink: oklch(0.32 0.052 225);
+
+  --nav-bg: oklch(0.992 0.005 84 / 86%);
+  --nav-edge: oklch(0.865 0.013 78);
+  --nav-shadow: oklch(0.20 0.01 68 / 6%);
 }
 
 .tamizchi-theme[data-mode="dark"] {
   color-scheme: dark;
-  --page-l: 0.175;
-  --card-l: 0.215;
-  --subtle-l: 0.245;
-  --ink-l: 0.962;
-  --muted-ink-l: 0.74;
-  --stroke-l: 0.34;
-  --soft-l: 0.275;
-  --solid-l: 0.72;
-  --solid-ink-l: 0.14;
-  --color-ink-l: 0.9;
 
-  --primary: oklch(var(--solid-l) calc(var(--chrome-chroma) * 0.76) var(--chrome-hue));
-  --primary-hover: oklch(calc(var(--solid-l) + 0.04) calc(var(--chrome-chroma) * 0.78) var(--chrome-hue));
-  --accent: oklch(var(--soft-l) calc(var(--chrome-chroma) * 0.24) var(--chrome-hue));
-  --accent-foreground: oklch(var(--color-ink-l) calc(var(--chrome-chroma) * 0.3) var(--chrome-hue));
+  --background: oklch(0.168 0.008 68);
+  --foreground: oklch(0.952 0.008 82);
+  --card: oklch(0.206 0.009 68);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.242 0.010 68);
+  --muted-foreground: oklch(0.71 0.012 76);
+  --border: oklch(0.305 0.012 70);
 
-  --success-soft: oklch(0.27 0.032 var(--hue-emerald));
-  --success-ink: oklch(0.86 0.065 var(--hue-emerald));
-  --warning-soft: oklch(0.28 0.035 var(--hue-amber));
-  --warning-ink: oklch(0.88 0.07 var(--hue-amber));
-  --destructive-soft: oklch(0.28 0.045 var(--hue-rose));
-  --destructive-ink: oklch(0.87 0.08 var(--hue-rose));
-  --info-soft: oklch(0.27 0.03 var(--hue-sky));
-  --info-ink: oklch(0.86 0.055 var(--hue-sky));
+  --primary: oklch(0.79 0.056 160);
+  --primary-hover: oklch(0.84 0.056 160);
+  --primary-foreground: oklch(0.16 0.015 164);
 
-  --glass-glint: oklch(1 0 0 / 10%);
-  --glass-shadow: oklch(0 0 0 / 38%);
+  --accent: oklch(0.265 0.024 162);
+  --accent-foreground: oklch(0.88 0.042 160);
+  --brass: oklch(0.76 0.08 76);
+  --ring: oklch(0.74 0.055 160);
+
+  --success-soft: oklch(0.26 0.028 156);
+  --success-ink: oklch(0.85 0.055 156);
+  --warning-soft: oklch(0.27 0.032 74);
+  --warning-ink: oklch(0.86 0.065 74);
+  --destructive-soft: oklch(0.27 0.04 20);
+  --destructive-ink: oklch(0.86 0.075 20);
+  --info-soft: oklch(0.26 0.026 225);
+  --info-ink: oklch(0.85 0.048 225);
+
+  --nav-bg: oklch(0.20 0.009 68 / 86%);
+  --nav-edge: oklch(0.32 0.012 70);
+  --nav-shadow: oklch(0 0 0 / 36%);
 }

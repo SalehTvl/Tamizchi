@@ -9,9 +9,12 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 @theme inline {
   --font-sans: Vazirmatn, Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -38,6 +41,7 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   html[lang="en"] {
     font-family: Inter, Vazirmatn, ui-sans-serif, system-ui, sans-serif;
@@ -50,59 +54,53 @@
   }
 }
 
-/* Signature subtle glass chrome (inspired by Planner) */
-.glass-nav {
-  background-color: color-mix(in srgb, var(--card) 86%, transparent);
-  backdrop-filter: blur(18px) saturate(1.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
-  box-shadow:
-    inset 0 1px 0 var(--glass-glint),
-    0 0 0 1px var(--glass-edge),
-    0 8px 28px var(--glass-shadow);
+/* Editorial serif accent for English headlines & numerals */
+.font-editorial {
+  font-family: "Instrument Serif", Vazirmatn, Georgia, serif;
 }
 
-.surface-card {
+/* Optical vertical centering for Persian + Latin text inside buttons/pills */
+.btn-label {
+  display: inline-block;
+  line-height: 1;
+}
+html[lang="fa"] .btn-label {
+  transform: translateY(0.5px);
+}
+
+/* Clean tactile navigation bar */
+.editorial-nav {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  border-bottom: 1px solid var(--nav-edge);
+  box-shadow: 0 4px 24px -12px var(--nav-shadow);
+}
+
+/* Tactile paper card — subtle border, zero bloated shadows */
+.paper-panel {
   background-color: var(--card);
   border: 1px solid var(--border);
-  box-shadow:
-    inset 0 1px 0 var(--glass-glint),
-    0 1px 2px oklch(0.2 0 0 / 4%),
-    0 10px 28px -18px oklch(0.2 0.01 166 / 14%);
 }
 
-.surface-card-hover {
-  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 200ms ease, box-shadow 200ms ease;
-}
-
-.surface-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklch, var(--border) 55%, var(--primary));
-  box-shadow:
-    inset 0 1px 0 var(--glass-glint),
-    0 14px 34px -18px oklch(0.24 0.03 179 / 22%);
+.paper-elevated {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 44px -24px oklch(0.18 0.01 68 / 16%);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural grid texture for hero canvas */
-.architectural-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--border) 42%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--border) 42%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Custom thin scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--border) 85%, var(--foreground));
+  background: color-mix(in oklch, var(--border) 80%, var(--foreground));
   border-radius: 999px;
 }

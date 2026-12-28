@@ -1,23 +1,10 @@
 import { useState } from 'react';
-import {
-  Activity,
-  BarChart3,
-  CalendarDays,
-  CheckCircle2,
-  ClipboardList,
-  DollarSign,
-  Globe2,
-  Headphones,
-  MessageSquare,
-  RotateCcw,
-  Sparkles,
-  Star,
-  Users,
-} from 'lucide-react';
+import { Check, RotateCcw } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { BookingStatusBadge, TicketStatusBadge } from '../components/StatusBadge';
 import { formatCurrency, formatNumber } from '../utils/format';
+import { Button } from '../components/ui/Primitives';
 import type { BookingStatus, Technician } from '../types';
 
 type AdminTab = 'overview' | 'schedule' | 'orders' | 'team' | 'reviews' | 'tickets' | 'pricing_seo';
@@ -48,8 +35,8 @@ export function AdminDashboardPage() {
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
 
   usePageSeo({
-    titleFa: 'پنل مدیریت و صاحب کسب‌وکار تمیزچی | داشبورد عملیاتی و سئو',
-    titleEn: 'TamizChi Business Owner & Admin Dashboard',
+    titleFa: 'پنل مدیریت و صاحب کسب‌وکار تمیزچی | عملیات، اعزام و سئو',
+    titleEn: 'TamizChi Business Owner Workspace',
     descriptionFa: 'مدیریت سفارش‌ها، تقویم اعزام تیم‌ها، نظرات، تیکت‌های پشتیبانی، تعرفه‌ها و سلامت سئو گوگل و هوش مصنوعی.',
     descriptionEn: 'Manage bookings, dispatch calendar, fleet, reviews, support tickets, live pricing, and SEO/GEO health.',
     path: '/admin',
@@ -64,14 +51,14 @@ export function AdminDashboardPage() {
   const avgRating =
     reviews.reduce((s, r) => s + r.rating, 0) / Math.max(1, reviews.length);
 
-  const navItems: { id: AdminTab; fa: string; en: string; icon: typeof BarChart3; badge?: number }[] = [
-    { id: 'overview', fa: 'داشبورد و آمار فروش', en: 'Overview & KPIs', icon: BarChart3 },
-    { id: 'schedule', fa: 'تقویم اعزام تیم‌ها', en: 'Dispatch Calendar', icon: CalendarDays },
-    { id: 'orders', fa: 'مدیریت سفارش‌ها', en: 'Orders CRM', icon: ClipboardList, badge: activeOrdersCount },
-    { id: 'team', fa: 'متخصصین و ناوگان', en: 'Specialists', icon: Users },
-    { id: 'reviews', fa: 'بازخورد و نظرات', en: 'Reviews', icon: Star },
-    { id: 'tickets', fa: 'پشتیبانی و ضمانت', en: 'Support Queue', icon: Headphones, badge: openTicketsCount },
-    { id: 'pricing_seo', fa: 'تعرفه‌ها و سلامت سئو/AI', en: 'Pricing & SEO/GEO', icon: Globe2 },
+  const navItems: { id: AdminTab; num: string; fa: string; en: string; badge?: number }[] = [
+    { id: 'overview', num: '01', fa: 'خلاصه عملکرد و فروش', en: 'Executive Overview' },
+    { id: 'schedule', num: '02', fa: 'تقویم اعزام تیم‌ها', en: 'Dispatch Schedule' },
+    { id: 'orders', num: '03', fa: 'مدیریت سفارش‌ها', en: 'Orders Ledger', badge: activeOrdersCount },
+    { id: 'team', num: '04', fa: 'ناوگان متخصصین', en: 'Specialist Fleet' },
+    { id: 'reviews', num: '05', fa: 'نظرات و پاسخ‌گویی', en: 'Client Reviews' },
+    { id: 'tickets', num: '06', fa: 'پشتیبانی و ضمانت', en: 'Support & Warranty', badge: openTicketsCount },
+    { id: 'pricing_seo', num: '07', fa: 'تعرفه زنده و سئو / AI', en: 'Tariffs & SEO / GEO' },
   ];
 
   const weeklyChart = [
@@ -87,7 +74,6 @@ export function AdminDashboardPage() {
   const filteredBookings =
     statusFilter === 'all' ? bookings : bookings.filter((b) => b.status === statusFilter);
 
-  // Group bookings by date for Dispatch Calendar
   const groupedByDate = bookings.reduce<Record<string, typeof bookings>>((acc, b) => {
     const key = b.dateLabelFa;
     if (!acc[key]) acc[key] = [];
@@ -96,44 +82,49 @@ export function AdminDashboardPage() {
   }, {});
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Sidebar Navigation (Planner-inspired clean glass sidebar) */}
-        <aside className="lg:col-span-3">
-          <div className="sticky top-24 space-y-4 rounded-3xl p-4 surface-card">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        {/* Clean Workspace Sidebar */}
+        <aside className="lg:sticky lg:top-24 lg:col-span-3">
+          <div className="space-y-4 rounded-2xl p-4 paper-panel">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-1 pb-3.5">
               <div>
                 <h1 className="text-sm font-extrabold">
-                  {lang === 'fa' ? 'پنل صاحب کسب‌وکار' : 'Business Owner Panel'}
+                  {lang === 'fa' ? 'پنل صاحب کسب‌وکار' : 'Owner Workspace'}
                 </h1>
-                <div className="text-[11px] text-[var(--muted-foreground)]">
-                  {lang === 'fa' ? 'مدیریت زنده تمیزچی' : 'TamizChi Live Operations'}
+                <div className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+                  {lang === 'fa' ? 'کنترل عملیات زنده تمیزچی' : 'TamizChi Live Operations'}
                 </div>
               </div>
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" title="Online" />
+              <span className="size-2 rounded-full bg-[var(--success)]" title="Live" />
             </div>
 
             <nav className="space-y-1">
               {navItems.map((item) => {
-                const Icon = item.icon;
                 const active = tab === item.id;
                 return (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                       active
-                        ? 'bg-[var(--accent)] text-[var(--accent-foreground)]'
+                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
                         : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4" />
-                      <span>{lang === 'fa' ? item.fa : item.en}</span>
+                      <span className="text-[10px] opacity-65 tabular-nums">{item.num}</span>
+                      <span className="btn-label">{lang === 'fa' ? item.fa : item.en}</span>
                     </span>
                     {item.badge !== undefined && item.badge > 0 && (
-                      <span className="rounded-full bg-[var(--primary)] px-2 py-0.5 text-[10px] font-bold text-[var(--primary-foreground)] tabular-nums">
+                      <span
+                        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums ${
+                          active
+                            ? 'bg-white/20 text-white'
+                            : 'bg-[var(--muted)] text-[var(--foreground)]'
+                        }`}
+                      >
                         {formatNumber(item.badge, lang)}
                       </span>
                     )}
@@ -143,101 +134,87 @@ export function AdminDashboardPage() {
             </nav>
 
             <div className="border-t border-[var(--border)] pt-3">
-              <button
-                type="button"
-                onClick={resetDemoData}
-                className="flex w-full items-center justify-center gap-1.5 rounded-full border border-[var(--border)] py-2 text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>{lang === 'fa' ? 'بازنشانی داده‌های دمو' : 'Reset Demo Data'}</span>
-              </button>
+              <Button variant="outline" size="sm" onClick={resetDemoData} className="w-full">
+                <RotateCcw className="size-3.5" />
+                <span className="btn-label">
+                  {lang === 'fa' ? 'بازنشانی داده‌های دمو' : 'Reset Demo State'}
+                </span>
+              </Button>
             </div>
           </div>
         </aside>
 
-        {/* Main Workspace */}
+        {/* Workspace Main Content */}
         <section className="space-y-6 lg:col-span-9">
-          {/* OVERVIEW TAB */}
+          {/* 01 OVERVIEW */}
           {tab === 'overview' && (
             <>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   {
-                    icon: DollarSign,
-                    labelFa: 'ارزش سفارش‌های ثبت‌شده',
-                    labelEn: 'Booked Revenue',
+                    labelFa: 'ارزش سفارش‌های فعال و ثبت‌شده',
+                    labelEn: 'Booked Gross Volume',
                     value: formatCurrency(totalRevenue, lang),
-                    subFa: '+۱۸٪ نسبت به هفته گذشته',
-                    subEn: '+18% vs last week',
+                    subFa: '+۱۸.۴٪ رشد هفتگی',
+                    subEn: '+18.4% week-over-week',
                   },
                   {
-                    icon: ClipboardList,
-                    labelFa: 'سفارش‌های فعال در صف',
-                    labelEn: 'Active Bookings',
+                    labelFa: 'سفارش‌های در جریان اعزام',
+                    labelEn: 'Active Dispatch Queue',
                     value: formatNumber(activeOrdersCount, lang),
-                    subFa: `${formatNumber(bookings.length, 'fa')} سفارش کل در دمو`,
-                    subEn: `${bookings.length} total orders`,
+                    subFa: `از مجموع ${formatNumber(bookings.length, 'fa')} پرونده`,
+                    subEn: `Out of ${bookings.length} total orders`,
                   },
                   {
-                    icon: Star,
-                    labelFa: 'میانگین رضایت مشتریان',
-                    labelEn: 'Satisfaction Score',
-                    value: `${formatNumber(Number(avgRating.toFixed(2)), lang)} / ۵`,
-                    subFa: '۹۸.۴٪ پرداخت با رضایت کامل',
+                    labelFa: 'شاخص رضایت پس از تحویل',
+                    labelEn: 'Post-Inspection CSAT',
+                    value: `${formatNumber(Number(avgRating.toFixed(2)), lang)} / ${lang === 'fa' ? '۵' : '5'}`,
+                    subFa: '۹۸.۴٪ تأیید در بازدید اول',
                     subEn: '98.4% first-pass approval',
                   },
                   {
-                    icon: Headphones,
-                    labelFa: 'تیکت و ضمانت باز',
-                    labelEn: 'Open Support / Warranty',
+                    labelFa: 'تیکت و ضمانت در انتظار',
+                    labelEn: 'Open Support Queue',
                     value: formatNumber(openTicketsCount, lang),
-                    subFa: 'میانگین پاسخگویی زیر ۱۲ دقیقه',
-                    subEn: 'Avg reply < 12 min',
+                    subFa: 'پاسخگویی زیر ۱۲ دقیقه',
+                    subEn: 'SLA response < 12 min',
                   },
-                ].map((kpi) => {
-                  const Icon = kpi.icon;
-                  return (
-                    <div key={kpi.labelEn} className="space-y-2 rounded-2xl p-5 surface-card">
-                      <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-                        <span>{lang === 'fa' ? kpi.labelFa : kpi.labelEn}</span>
-                        <Icon className="h-4 w-4 text-[var(--primary)]" />
-                      </div>
-                      <div className="text-xl font-extrabold tabular-nums">{kpi.value}</div>
-                      <div className="text-[11px] font-medium text-[var(--success-ink)]">
-                        {lang === 'fa' ? kpi.subFa : kpi.subEn}
-                      </div>
+                ].map((kpi) => (
+                  <div key={kpi.labelEn} className="space-y-2 rounded-2xl p-5 paper-panel">
+                    <div className="text-[11px] font-medium text-[var(--muted-foreground)]">
+                      {lang === 'fa' ? kpi.labelFa : kpi.labelEn}
                     </div>
-                  );
-                })}
+                    <div className="text-xl font-extrabold tabular-nums">{kpi.value}</div>
+                    <div className="text-[11px] font-semibold text-[var(--success-ink)]">
+                      {lang === 'fa' ? kpi.subFa : kpi.subEn}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Weekly Revenue Bar Chart + Live Dispatch Summary */}
               <div className="grid gap-6 lg:grid-cols-12">
-                <div className="space-y-4 rounded-3xl p-6 surface-card lg:col-span-7">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h2 className="text-sm font-bold">
-                        {lang === 'fa' ? 'روند درآمد هفتگی (میلیون تومان)' : 'Weekly Revenue Trend (M Toman)'}
-                      </h2>
-                      <p className="text-[11px] text-[var(--muted-foreground)]">
-                        {lang === 'fa' ? 'ترکیب سفارش‌های خانگی و قراردادهای سازمانی' : 'Residential + B2B combined'}
-                      </p>
-                    </div>
-                    <Activity className="h-4 w-4 text-[var(--primary)]" />
+                <div className="space-y-4 rounded-2xl p-6 paper-panel lg:col-span-7">
+                  <div>
+                    <h2 className="text-sm font-bold">
+                      {lang === 'fa' ? 'فروش هفتگی (میلیون تومان)' : 'Weekly Revenue (M Toman)'}
+                    </h2>
+                    <p className="text-[11px] text-[var(--muted-foreground)]">
+                      {lang === 'fa' ? 'تجمیع سفارش‌های مسکونی و قراردادهای سازمانی' : 'Residential + B2B combined volume'}
+                    </p>
                   </div>
-                  <div className="flex h-48 items-end justify-between gap-2 pt-4">
+                  <div className="flex h-48 items-end justify-between gap-2.5 pt-4">
                     {weeklyChart.map((d) => (
                       <div key={d.dayEn} className="flex flex-1 flex-col items-center gap-2">
                         <span className="text-[10px] font-bold text-[var(--muted-foreground)] tabular-nums">
                           {formatNumber(d.value, lang)}
                         </span>
-                        <div className="flex h-32 w-full items-end justify-center rounded-xl bg-[var(--background)] p-1">
+                        <div className="flex h-32 w-full items-end rounded-lg bg-[var(--muted)] p-1">
                           <div
-                            className="w-full rounded-lg bg-[var(--primary)] transition-all"
+                            className="w-full rounded-md bg-[var(--primary)]"
                             style={{ height: `${(d.value / 32) * 100}%` }}
                           />
                         </div>
-                        <span className="text-[11px] font-medium text-[var(--muted-foreground)]">
+                        <span className="text-[11px] text-[var(--muted-foreground)]">
                           {lang === 'fa' ? d.dayFa : d.dayEn}
                         </span>
                       </div>
@@ -245,22 +222,19 @@ export function AdminDashboardPage() {
                   </div>
                 </div>
 
-                <div className="space-y-4 rounded-3xl p-6 surface-card lg:col-span-5">
+                <div className="space-y-3 rounded-2xl p-6 paper-panel lg:col-span-5">
                   <h2 className="text-sm font-bold">
-                    {lang === 'fa' ? 'وضعیت لحظه‌ای ناوگان متخصصین' : 'Live Fleet Status'}
+                    {lang === 'fa' ? 'وضعیت لحظه‌ای ناوگان' : 'Live Specialist Availability'}
                   </h2>
-                  <div className="space-y-2.5">
+                  <div className="divide-y divide-[var(--border)]">
                     {technicians.map((t) => (
-                      <div
-                        key={t.id}
-                        className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs"
-                      >
+                      <div key={t.id} className="flex items-center justify-between py-2.5 text-xs">
                         <div>
                           <div className="font-bold">{lang === 'fa' ? t.nameFa : t.nameEn}</div>
-                          <div className="text-[10px] text-[var(--muted-foreground)]">{t.zonesFa.join(' • ')}</div>
+                          <div className="text-[11px] text-[var(--muted-foreground)]">{t.zonesFa.join(' • ')}</div>
                         </div>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                          className={`inline-flex h-6 items-center rounded-full px-2.5 text-[10px] font-bold whitespace-nowrap ${
                             t.status === 'available'
                               ? 'bg-[var(--success-soft)] text-[var(--success-ink)]'
                               : t.status === 'on_job'
@@ -271,7 +245,7 @@ export function AdminDashboardPage() {
                           {t.status === 'available'
                             ? lang === 'fa' ? 'آماده اعزام' : 'Available'
                             : t.status === 'on_job'
-                              ? lang === 'fa' ? 'در حال انجام کار' : 'On Job'
+                              ? lang === 'fa' ? 'در محل مشتری' : 'On Site'
                               : lang === 'fa' ? 'آفلاین' : 'Off Duty'}
                         </span>
                       </div>
@@ -282,49 +256,41 @@ export function AdminDashboardPage() {
             </>
           )}
 
-          {/* DISPATCH SCHEDULE CALENDAR TAB */}
+          {/* 02 SCHEDULE */}
           {tab === 'schedule' && (
-            <div className="space-y-5 rounded-3xl p-6 surface-card">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-bold">
-                    {lang === 'fa' ? 'تقویم و برد زمان‌بندی اعزام تیم‌ها' : 'Team Dispatch Schedule Board'}
-                  </h2>
-                  <p className="text-xs text-[var(--muted-foreground)]">
-                    {lang === 'fa'
-                      ? 'برنامه اعزام روزانه متخصصین در مناطق تهران و کرج با امکان تغییر وضعیت آنی'
-                      : 'Daily dispatch timeline across Tehran & Karaj with instant status updates'}
-                  </p>
-                </div>
+            <div className="space-y-6 rounded-2xl p-6 paper-panel">
+              <div>
+                <h2 className="text-base font-bold">
+                  {lang === 'fa' ? 'برد زمان‌بندی اعزام تیم‌ها' : 'Team Dispatch Schedule'}
+                </h2>
+                <p className="text-xs text-[var(--muted-foreground)]">
+                  {lang === 'fa'
+                    ? 'تخصیص زنده متخصص به نوبت‌های ثبت‌شده در تهران و کرج'
+                    : 'Live specialist assignment across Tehran & Karaj time windows'}
+                </p>
               </div>
 
               <div className="space-y-6">
                 {Object.entries(groupedByDate).map(([dateLabel, dayBookings]) => (
                   <div key={dateLabel} className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--primary)]">
-                      <CalendarDays className="h-4 w-4" />
+                    <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2 text-xs font-extrabold">
                       <span>{dateLabel}</span>
-                      <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-[10px] text-[var(--accent-foreground)]">
-                        {formatNumber(dayBookings.length, lang)} {lang === 'fa' ? 'اعزام' : 'jobs'}
+                      <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[10px] font-semibold">
+                        {formatNumber(dayBookings.length, lang)}
                       </span>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2">
                       {dayBookings.map((b) => (
-                        <div
-                          key={b.id}
-                          className="space-y-2.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4"
-                        >
+                        <div key={b.id} className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
                           <div className="flex items-center justify-between">
-                            <span className="rounded-full bg-[var(--card)] px-2.5 py-1 text-xs font-bold tabular-nums">
-                              {b.timeSlot}
-                            </span>
+                            <span className="text-xs font-bold tabular-nums">{b.timeSlot}</span>
                             <BookingStatusBadge status={b.status} />
                           </div>
                           <div>
                             <div className="text-xs font-bold">
                               {b.trackingCode} — {b.customerName}
                             </div>
-                            <div className="text-[11px] text-[var(--muted-foreground)]">
+                            <div className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
                               {b.zoneNameFa} • {b.address}
                             </div>
                           </div>
@@ -332,11 +298,11 @@ export function AdminDashboardPage() {
                             <select
                               value={b.technicianId}
                               onChange={(e) => assignTechnician(b.id, e.target.value)}
-                              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-[11px] font-semibold"
+                              className="h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-xs font-medium"
                             >
                               {technicians.map((t) => (
                                 <option key={t.id} value={t.id}>
-                                  {t.nameFa}
+                                  {lang === 'fa' ? t.nameFa : t.nameEn}
                                 </option>
                               ))}
                             </select>
@@ -353,12 +319,12 @@ export function AdminDashboardPage() {
             </div>
           )}
 
-          {/* ORDERS CRM TAB */}
+          {/* 03 ORDERS */}
           {tab === 'orders' && (
-            <div className="space-y-4 rounded-3xl p-6 surface-card">
+            <div className="space-y-4 rounded-2xl p-6 paper-panel">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-bold">
-                  {lang === 'fa' ? 'مدیریت کامل سفارش‌ها و مشتریان' : 'Orders & Customer CRM'}
+                  {lang === 'fa' ? 'دفتر سفارش‌ها و تغییر وضعیت' : 'Orders & CRM Ledger'}
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
                   {(['all', 'pending', 'confirmed', 'in_progress', 'completed'] as const).map((st) => (
@@ -366,23 +332,23 @@ export function AdminDashboardPage() {
                       key={st}
                       type="button"
                       onClick={() => setStatusFilter(st)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer ${
+                      className={`inline-flex h-8 items-center rounded-full border px-3 text-[11px] font-semibold whitespace-nowrap leading-none cursor-pointer ${
                         statusFilter === st
-                          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                          : 'border border-[var(--border)] bg-[var(--background)]'
+                          ? 'border-transparent bg-[var(--primary)] text-[var(--primary-foreground)]'
+                          : 'border-[var(--border)] bg-[var(--background)]'
                       }`}
                     >
-                      {st === 'all' ? (lang === 'fa' ? 'همه' : 'All') : st}
+                      <span className="btn-label">{st === 'all' ? (lang === 'fa' ? 'همه' : 'All') : st}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="divide-y divide-[var(--border)]">
                 {filteredBookings.map((b) => (
                   <div
                     key={b.id}
-                    className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -393,7 +359,7 @@ export function AdminDashboardPage() {
                       <div className="text-[11px] text-[var(--muted-foreground)]">
                         {b.phone} • {b.zoneNameFa} • {b.dateLabelFa} ({b.timeSlot})
                       </div>
-                      <div className="text-[11px] font-semibold text-[var(--primary)] tabular-nums">
+                      <div className="text-xs font-bold text-[var(--primary)] tabular-nums">
                         {formatCurrency(b.totalPrice, lang)}
                       </div>
                     </div>
@@ -402,23 +368,23 @@ export function AdminDashboardPage() {
                       <select
                         value={b.status}
                         onChange={(e) => updateBookingStatus(b.id, e.target.value as BookingStatus)}
-                        className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-semibold"
+                        className="h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-medium"
                       >
                         <option value="pending">{lang === 'fa' ? 'در انتظار تأیید' : 'Pending'}</option>
                         <option value="confirmed">{lang === 'fa' ? 'تأیید شده' : 'Confirmed'}</option>
-                        <option value="dispatched">{lang === 'fa' ? 'اعزام شده' : 'Dispatched'}</option>
-                        <option value="in_progress">{lang === 'fa' ? 'در حال انجام' : 'In Progress'}</option>
-                        <option value="completed">{lang === 'fa' ? 'تکمیل شده' : 'Completed'}</option>
+                        <option value="dispatched">{lang === 'fa' ? 'در مسیر' : 'Dispatched'}</option>
+                        <option value="in_progress">{lang === 'fa' ? 'در حال اجرا' : 'In Progress'}</option>
+                        <option value="completed">{lang === 'fa' ? 'تحویل شده' : 'Completed'}</option>
                         <option value="cancelled">{lang === 'fa' ? 'لغو شده' : 'Cancelled'}</option>
                       </select>
                       <select
                         value={b.technicianId}
                         onChange={(e) => assignTechnician(b.id, e.target.value)}
-                        className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-semibold"
+                        className="h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-medium"
                       >
                         {technicians.map((t) => (
                           <option key={t.id} value={t.id}>
-                            {t.nameFa}
+                            {lang === 'fa' ? t.nameFa : t.nameEn}
                           </option>
                         ))}
                       </select>
@@ -429,36 +395,35 @@ export function AdminDashboardPage() {
             </div>
           )}
 
-          {/* TEAM / FLEET TAB */}
+          {/* 04 TEAM */}
           {tab === 'team' && (
             <div className="grid gap-4 md:grid-cols-2">
               {technicians.map((t) => (
-                <div key={t.id} className="space-y-3 rounded-2xl p-5 surface-card">
+                <div key={t.id} className="space-y-3 rounded-2xl p-5 paper-panel">
                   <div className="flex items-start justify-between">
                     <div>
                       <h3 className="text-sm font-bold">{lang === 'fa' ? t.nameFa : t.nameEn}</h3>
-                      <p className="text-xs text-[var(--muted-foreground)]">
+                      <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
                         {lang === 'fa' ? t.specialtyFa : t.specialtyEn}
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--background)] px-2.5 py-1 text-xs font-bold text-amber-500 tabular-nums">
-                      ★ {t.rating}
+                    <span className="text-xs font-bold text-[var(--brass)] tabular-nums">
+                      {formatNumber(t.rating, lang)} ★
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 text-[11px] text-[var(--muted-foreground)]">
-                    <span>{t.zonesFa.join(' • ')}</span>
-                    <span>• {formatNumber(t.completedJobs, lang)} {lang === 'fa' ? 'پروژه موفق' : 'jobs'}</span>
+                  <div className="text-[11px] text-[var(--muted-foreground)]">
+                    {t.zonesFa.join(' • ')} — {formatNumber(t.completedJobs, lang)} {lang === 'fa' ? 'ماموریت موفق' : 'completed'}
                   </div>
                   <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
-                    <span className="text-xs font-semibold tabular-nums">{t.phone}</span>
+                    <span className="text-xs font-semibold tabular-nums" dir="ltr">{t.phone}</span>
                     <select
                       value={t.status}
                       onChange={(e) => updateTechnicianStatus(t.id, e.target.value as Technician['status'])}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-xs font-semibold"
+                      className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 text-xs font-medium"
                     >
                       <option value="available">{lang === 'fa' ? 'آماده اعزام' : 'Available'}</option>
-                      <option value="on_job">{lang === 'fa' ? 'در حال انجام کار' : 'On Job'}</option>
-                      <option value="off_duty">{lang === 'fa' ? 'استراحت / آفلاین' : 'Off Duty'}</option>
+                      <option value="on_job">{lang === 'fa' ? 'در محل مشتری' : 'On Site'}</option>
+                      <option value="off_duty">{lang === 'fa' ? 'آفلاین' : 'Off Duty'}</option>
                     </select>
                   </div>
                 </div>
@@ -466,221 +431,219 @@ export function AdminDashboardPage() {
             </div>
           )}
 
-          {/* REVIEWS MODERATION TAB */}
+          {/* 05 REVIEWS */}
           {tab === 'reviews' && (
-            <div className="space-y-4 rounded-3xl p-6 surface-card">
+            <div className="space-y-4 rounded-2xl p-6 paper-panel">
               <h2 className="text-base font-bold">
-                {lang === 'fa' ? 'مدیریت بازخوردها و پاسخ به مشتریان' : 'Reviews Moderation & Official Replies'}
+                {lang === 'fa' ? 'مدیریت بازخورد مشتریان' : 'Client Reviews & Official Responses'}
               </h2>
-              {reviews.map((r) => (
-                <div key={r.id} className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span className="text-xs font-bold">{r.customerName}</span>
-                      <span className="mx-2 text-[11px] text-[var(--muted-foreground)]">
-                        {r.zoneFa} • ★ {r.rating}
-                      </span>
+              <div className="divide-y divide-[var(--border)]">
+                {reviews.map((r) => (
+                  <div key={r.id} className="space-y-3 py-4 first:pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="text-xs font-bold">{r.customerName}</span>
+                        <span className="mx-2 text-[11px] text-[var(--muted-foreground)]">
+                          {r.zoneFa} • {r.rating}/5
+                        </span>
+                      </div>
+                      <Button
+                        variant={r.status === 'published' ? 'subtle' : 'outline'}
+                        size="sm"
+                        onClick={() => toggleReviewStatus(r.id)}
+                      >
+                        <span className="btn-label">
+                          {r.status === 'published'
+                            ? lang === 'fa' ? 'منتشر شده' : 'Published'
+                            : lang === 'fa' ? 'مخفی' : 'Hidden'}
+                        </span>
+                      </Button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleReviewStatus(r.id)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer ${
-                        r.status === 'published'
-                          ? 'bg-[var(--success-soft)] text-[var(--success-ink)]'
-                          : 'bg-[var(--warning-soft)] text-[var(--warning-ink)]'
-                      }`}
-                    >
-                      {r.status === 'published'
-                        ? lang === 'fa' ? 'منتشر شده' : 'Published'
-                        : lang === 'fa' ? 'مخفی / در انتظار' : 'Hidden'}
-                    </button>
-                  </div>
-                  <p className="text-xs leading-6">{r.commentFa}</p>
-                  {r.adminReply && (
-                    <div className="rounded-xl bg-[var(--card)] p-2.5 text-[11px]">
-                      <span className="font-bold text-[var(--primary)]">پاسخ ثبت‌شده: </span>
-                      {r.adminReply}
+                    <p className="text-xs leading-6">{r.commentFa}</p>
+                    {r.adminReply && (
+                      <div className="rounded-xl bg-[var(--background)] p-3 text-[11px]">
+                        <span className="font-bold text-[var(--primary)]">پاسخ ثبت‌شده: </span>
+                        {r.adminReply}
+                      </div>
+                    )}
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={replyDrafts[r.id] ?? ''}
+                        onChange={(e) => setReplyDrafts((p) => ({ ...p, [r.id]: e.target.value }))}
+                        placeholder={lang === 'fa' ? 'پاسخ رسمی مدیریت...' : 'Write official response...'}
+                        className="h-9 flex-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 text-xs outline-none focus:border-[var(--primary)]"
+                      />
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => {
+                          const txt = (replyDrafts[r.id] ?? '').trim();
+                          if (!txt) return;
+                          replyToReview(r.id, txt);
+                          setReplyDrafts((p) => ({ ...p, [r.id]: '' }));
+                        }}
+                      >
+                        <span className="btn-label">{lang === 'fa' ? 'ثبت پاسخ' : 'Reply'}</span>
+                      </Button>
                     </div>
-                  )}
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={replyDrafts[r.id] ?? ''}
-                      onChange={(e) => setReplyDrafts((p) => ({ ...p, [r.id]: e.target.value }))}
-                      placeholder={lang === 'fa' ? 'پاسخ رسمی مدیریت را بنویسید...' : 'Write management reply...'}
-                      className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs outline-none focus:border-[var(--primary)]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const txt = (replyDrafts[r.id] ?? '').trim();
-                        if (!txt) return;
-                        replyToReview(r.id, txt);
-                        setReplyDrafts((p) => ({ ...p, [r.id]: '' }));
-                      }}
-                      className="inline-flex items-center gap-1 rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-bold text-[var(--primary-foreground)] cursor-pointer"
-                    >
-                      <MessageSquare className="h-3.5 w-3.5" />
-                      <span>{lang === 'fa' ? 'ثبت پاسخ' : 'Reply'}</span>
-                    </button>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
 
-          {/* SUPPORT TICKETS QUEUE TAB */}
+          {/* 06 SUPPORT TICKETS */}
           {tab === 'tickets' && (
-            <div className="space-y-4 rounded-3xl p-6 surface-card">
+            <div className="space-y-4 rounded-2xl p-6 paper-panel">
               <h2 className="text-base font-bold">
-                {lang === 'fa' ? 'صف تیکت‌های پشتیبانی و درخواست‌های ضمانت ۴۸ ساعته' : 'Support & 48h Warranty Queue'}
+                {lang === 'fa' ? 'صف پشتیبانی و ضمانت ۴۸ ساعته' : 'Support & 48h Warranty Queue'}
               </h2>
-              {tickets.map((t) => (
-                <div key={t.id} className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span className="text-xs font-extrabold">{t.ticketCode}</span>
-                      <span className="mx-2 text-xs font-bold">{t.subject}</span>
-                      <TicketStatusBadge status={t.status} />
+              <div className="divide-y divide-[var(--border)]">
+                {tickets.map((t) => (
+                  <div key={t.id} className="space-y-3 py-4 first:pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-extrabold tabular-nums">{t.ticketCode}</span>
+                        <span className="text-xs font-bold">{t.subject}</span>
+                        <TicketStatusBadge status={t.status} />
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => updateTicketStatus(t.id, t.status === 'resolved' ? 'open' : 'resolved')}
+                      >
+                        <span className="btn-label">
+                          {t.status === 'resolved'
+                            ? lang === 'fa' ? 'بازگشایی' : 'Reopen'
+                            : lang === 'fa' ? 'بستن پرونده' : 'Resolve'}
+                        </span>
+                      </Button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => updateTicketStatus(t.id, t.status === 'resolved' ? 'open' : 'resolved')}
-                      className="rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[11px] font-semibold cursor-pointer"
-                    >
-                      {t.status === 'resolved'
-                        ? lang === 'fa' ? 'بازگشایی' : 'Reopen'
-                        : lang === 'fa' ? 'علامت‌گذاری حل‌شده' : 'Mark Resolved'}
-                    </button>
-                  </div>
-                  <div className="text-[11px] text-[var(--muted-foreground)]">
-                    {t.customerName} • {t.phone} {t.bookingCode ? `• سفارش ${t.bookingCode}` : ''}
-                  </div>
-                  <p className="text-xs leading-6">{t.message}</p>
-                  {t.replies.map((rep, idx) => (
-                    <div key={idx} className="rounded-xl bg-[var(--card)] p-2.5 text-[11px]">
-                      <span className="font-bold text-[var(--primary)]">پشتیبانی ({rep.timeFa}): </span>
-                      {rep.text}
+                    <div className="text-[11px] text-[var(--muted-foreground)]">
+                      {t.customerName} • {t.phone} {t.bookingCode ? `• ${t.bookingCode}` : ''}
                     </div>
-                  ))}
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={ticketDrafts[t.id] ?? ''}
-                      onChange={(e) => setTicketDrafts((p) => ({ ...p, [t.id]: e.target.value }))}
-                      placeholder={lang === 'fa' ? 'پاسخ کارشناس پشتیبانی...' : 'Send support reply...'}
-                      className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-xs outline-none focus:border-[var(--primary)]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const txt = (ticketDrafts[t.id] ?? '').trim();
-                        if (!txt) return;
-                        replyToTicket(t.id, txt, 'support');
-                        setTicketDrafts((p) => ({ ...p, [t.id]: '' }));
-                      }}
-                      className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-bold text-[var(--primary-foreground)] cursor-pointer"
-                    >
-                      {lang === 'fa' ? 'ارسال پاسخ' : 'Send'}
-                    </button>
+                    <p className="text-xs leading-6">{t.message}</p>
+                    {t.replies.map((rep, idx) => (
+                      <div key={idx} className="rounded-xl bg-[var(--background)] p-3 text-[11px]">
+                        <span className="font-bold text-[var(--primary)]">پشتیبانی ({rep.timeFa}): </span>
+                        {rep.text}
+                      </div>
+                    ))}
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={ticketDrafts[t.id] ?? ''}
+                        onChange={(e) => setTicketDrafts((p) => ({ ...p, [t.id]: e.target.value }))}
+                        placeholder={lang === 'fa' ? 'پاسخ کارشناس پشتیبانی...' : 'Type support reply...'}
+                        className="h-9 flex-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 text-xs outline-none focus:border-[var(--primary)]"
+                      />
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => {
+                          const txt = (ticketDrafts[t.id] ?? '').trim();
+                          if (!txt) return;
+                          replyToTicket(t.id, txt, 'support');
+                          setTicketDrafts((p) => ({ ...p, [t.id]: '' }));
+                        }}
+                      >
+                        <span className="btn-label">{lang === 'fa' ? 'ارسال' : 'Send'}</span>
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
 
-          {/* LIVE PRICING EDITOR + SEO & AI SEARCH (GEO) MONITOR TAB */}
+          {/* 07 LIVE PRICING + SEO / GEO */}
           {tab === 'pricing_seo' && (
             <div className="space-y-6">
-              {/* SEO & AI Search Readiness Card */}
-              <div className="space-y-4 rounded-3xl p-6 surface-card">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-4 rounded-2xl p-6 paper-panel">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                   <div>
-                    <h2 className="flex items-center gap-2 text-base font-bold">
-                      <Sparkles className="h-4 w-4 text-[var(--primary)]" />
-                      <span>
-                        {lang === 'fa'
-                          ? 'وضعیت سئو گوگل (فارسی/انگلیسی) و هوش مصنوعی (ChatGPT & Gemini GEO)'
-                          : 'Google Bilingual SEO & AI Search (GEO) Readiness'}
-                      </span>
-                    </h2>
-                    <p className="text-xs text-[var(--muted-foreground)]">
+                    <h2 className="text-base font-bold">
                       {lang === 'fa'
-                        ? 'تمامی فایل‌های استاندارد برای کروال و پیشنهاد هوشمند توسط گوگل، ChatGPT، Gemini و Perplexity فعال هستند.'
-                        : 'All technical SEO & LLM discovery endpoints are active for Google, ChatGPT, Gemini & Perplexity.'}
+                        ? 'سلامت فنی سئو گوگل (FA/EN) و نمایه‌سازی هوش مصنوعی (GEO)'
+                        : 'Bilingual Search & Generative AI Indexing Health'}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                      {lang === 'fa'
+                        ? 'آماده کروال و پیشنهاد مستقیم توسط Google، ChatGPT، Gemini و Perplexity'
+                        : 'Verified machine-readable endpoints for Google, ChatGPT, Gemini & Perplexity'}
                     </p>
                   </div>
-                  <span className="rounded-full bg-[var(--success-soft)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--success-ink)]">
-                    {lang === 'fa' ? 'امتیاز آمادگی: ۹۹ / ۱۰۰' : 'Readiness Score: 99/100'}
+                  <span className="inline-flex h-7 items-center rounded-full bg-[var(--success-soft)] px-3 text-xs font-extrabold text-[var(--success-ink)] tabular-nums">
+                    99 / 100
                   </span>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {[
-                    { title: 'JSON-LD @graph Schema', desc: 'LocalBusiness + OfferCatalog + FAQPage + AggregateRating + BreadcrumbList' },
-                    { title: 'llms.txt & llms-full.txt', desc: 'Bilingual FA/EN knowledge base for ChatGPT, Gemini & Perplexity recommendations' },
-                    { title: 'robots.txt AI Allowlist', desc: 'Explicitly allows GPTBot, OAI-SearchBot, Google-Extended, PerplexityBot, ClaudeBot' },
-                    { title: 'Hreflang Bilingual Tags', desc: 'fa-IR + en + x-default canonical & sitemap.xml alternates' },
-                    { title: 'Dynamic Per-Route Meta', desc: 'Updates <title>, description, OG tags & breadcrumbs on every page' },
-                    { title: 'Semantic HTML + Speed', desc: 'Bundled Vazirmatn & Inter fonts, zero layout shift, clean URLs' },
+                    { title: 'JSON-LD @graph', desc: 'HomeAndConstructionBusiness, OfferCatalog, FAQPage, AggregateRating' },
+                    { title: '/llms.txt & /llms-full.txt', desc: 'Structured bilingual entity & tariff reference for LLM citations' },
+                    { title: 'AI Crawler Allowlist', desc: 'GPTBot, OAI-SearchBot, Google-Extended, PerplexityBot, ClaudeBot' },
+                    { title: 'Hreflang Alternates', desc: 'fa-IR, en, and x-default across HTML head & sitemap.xml' },
+                    { title: 'Route-Level Metadata', desc: 'Dynamic <title>, meta description & BreadcrumbList schema' },
+                    { title: 'Zero External Font Block', desc: 'Self-hosted Vazirmatn, Inter & Instrument Serif WOFF2' },
                   ].map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3.5">
-                      <div className="flex items-center gap-1.5 text-xs font-bold">
-                        <CheckCircle2 className="h-4 w-4 text-[var(--primary)] shrink-0" />
+                    <div key={item.title} className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5">
+                      <div className="flex items-center justify-between text-xs font-bold">
                         <span>{item.title}</span>
+                        <Check className="size-3.5 text-[var(--success)]" />
                       </div>
-                      <p className="mt-1 text-[11px] leading-5 text-[var(--muted-foreground)]">{item.desc}</p>
+                      <p className="mt-1.5 text-[11px] leading-5 text-[var(--muted-foreground)]">{item.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Live Pricing Editor */}
-              <div className="space-y-4 rounded-3xl p-6 surface-card">
+              <div className="space-y-4 rounded-2xl p-6 paper-panel">
                 <div>
                   <h2 className="text-base font-bold">
-                    {lang === 'fa' ? 'ویرایش زنده تعرفه خدمات' : 'Live Service Price Editor'}
+                    {lang === 'fa' ? 'ویرایشگر زنده تعرفه‌های سایت' : 'Live Tariff Editor'}
                   </h2>
                   <p className="text-xs text-[var(--muted-foreground)]">
                     {lang === 'fa'
-                      ? 'هر قیمتی را اینجا تغییر دهید بلافاصله در صفحه لیست قیمت، محاسبه‌گر و رزرو آنلاین بروزرسانی می‌شود.'
-                      : 'Updating any price here immediately syncs across Pricing, Calculator, and Booking.'}
+                      ? 'تغییر هر ردیف بلافاصله در صفحه تعرفه‌ها، ماشین‌حساب و فرم رزرو اعمال می‌شود.'
+                      : 'Changes propagate immediately to the Rate Card, Estimator, and Booking flow.'}
                   </p>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="divide-y divide-[var(--border)]">
                   {services
                     .filter((s) => s.price > 0)
                     .map((s) => (
                       <div
                         key={s.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3"
+                        className="flex flex-wrap items-center justify-between gap-3 py-3"
                       >
                         <div>
                           <div className="text-xs font-bold">{lang === 'fa' ? s.nameFa : s.nameEn}</div>
                           <div className="text-[11px] text-[var(--muted-foreground)] tabular-nums">
-                            {lang === 'fa' ? 'نرخ فعلی: ' : 'Current: '}
                             {formatCurrency(s.price, lang)}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
                           <input
                             type="number"
+                            dir="ltr"
                             step={5000}
                             value={priceDrafts[s.id] ?? String(s.price)}
                             onChange={(e) => setPriceDrafts((p) => ({ ...p, [s.id]: e.target.value }))}
-                            className="w-32 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold tabular-nums outline-none focus:border-[var(--primary)]"
+                            className="h-9 w-32 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-bold tabular-nums outline-none focus:border-[var(--primary)]"
                           />
-                          <button
-                            type="button"
+                          <Button
+                            variant="primary"
+                            size="sm"
                             onClick={() => {
                               const val = Number(priceDrafts[s.id] ?? s.price);
                               if (!Number.isNaN(val)) updateServicePrice(s.id, val);
                             }}
-                            className="rounded-xl bg-[var(--primary)] px-3.5 py-1.5 text-xs font-bold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] cursor-pointer"
                           >
-                            {lang === 'fa' ? 'ذخیره' : 'Save'}
-                          </button>
+                            <span className="btn-label">{lang === 'fa' ? 'ذخیره' : 'Save'}</span>
+                          </Button>
                         </div>
                       </div>
                     ))}

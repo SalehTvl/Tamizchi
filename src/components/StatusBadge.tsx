@@ -10,7 +10,7 @@ export function BookingStatusBadge({ status }: { status: BookingStatus }) {
       style: 'bg-[var(--warning-soft)] text-[var(--warning-ink)]',
     },
     confirmed: {
-      fa: 'تأیید و زمان‌بندی شد',
+      fa: 'تأیید شده',
       en: 'Confirmed',
       style: 'bg-[var(--info-soft)] text-[var(--info-ink)]',
     },
@@ -20,12 +20,12 @@ export function BookingStatusBadge({ status }: { status: BookingStatus }) {
       style: 'bg-[var(--accent)] text-[var(--accent-foreground)]',
     },
     in_progress: {
-      fa: 'در حال انجام کار',
+      fa: 'در حال اجرا',
       en: 'In Progress',
-      style: 'bg-[var(--accent)] text-[var(--accent-foreground)] ring-1 ring-[var(--primary)]/30',
+      style: 'bg-[var(--accent)] text-[var(--accent-foreground)] border border-[var(--primary)]/25',
     },
     completed: {
-      fa: 'تکمیل و تحویل شد',
+      fa: 'تحویل شده',
       en: 'Completed',
       style: 'bg-[var(--success-soft)] text-[var(--success-ink)]',
     },
@@ -37,9 +37,11 @@ export function BookingStatusBadge({ status }: { status: BookingStatus }) {
   };
   const info = map[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${info.style}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {lang === 'fa' ? info.fa : info.en}
+    <span
+      className={`inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold whitespace-nowrap leading-none ${info.style}`}
+    >
+      <span className="size-1.5 rounded-full bg-current" />
+      <span className="btn-label">{lang === 'fa' ? info.fa : info.en}</span>
     </span>
   );
 }
@@ -48,26 +50,28 @@ export function TicketStatusBadge({ status }: { status: TicketStatus }) {
   const { lang } = useApp();
   const map: Record<TicketStatus, { fa: string; en: string; style: string }> = {
     open: {
-      fa: 'باز • نیازمند پاسخ',
+      fa: 'باز',
       en: 'Open',
       style: 'bg-[var(--warning-soft)] text-[var(--warning-ink)]',
     },
     in_review: {
-      fa: 'در حال پیگیری',
+      fa: 'در حال بررسی',
       en: 'In Review',
       style: 'bg-[var(--info-soft)] text-[var(--info-ink)]',
     },
     resolved: {
-      fa: 'حل شده',
+      fa: 'پاسخ داده شد',
       en: 'Resolved',
       style: 'bg-[var(--success-soft)] text-[var(--success-ink)]',
     },
   };
   const info = map[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${info.style}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {lang === 'fa' ? info.fa : info.en}
+    <span
+      className={`inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold whitespace-nowrap leading-none ${info.style}`}
+    >
+      <span className="size-1.5 rounded-full bg-current" />
+      <span className="btn-label">{lang === 'fa' ? info.fa : info.en}</span>
     </span>
   );
 }

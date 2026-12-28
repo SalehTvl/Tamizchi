@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { MessageCircle, Send, X, Sparkles, PhoneCall } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, MessageSquare, Phone, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { BrandMark } from './ui/Primitives';
 
 interface ChatMsg {
   id: string;
-  sender: 'bot' | 'user';
+  sender: 'concierge' | 'user';
   text: string;
 }
 
@@ -14,64 +15,58 @@ export function SupportChatDrawer() {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       id: 'm1',
-      sender: 'bot',
+      sender: 'concierge',
       text:
         lang === 'fa'
-          ? 'سلام! به پشتیبانی آنلاین تمیزچی خوش آمدید. درباره تعرفه، زمان خشک شدن، مناطق تحت پوشش یا پیگیری سفارش چطور می‌توانم کمکتان کنم؟'
-          : 'Hello! Welcome to TamizChi live support. Ask us about pricing, drying time, coverage areas, or order tracking.',
+          ? 'خوش آمدید. کارشناس پذیرش تمیزچی پاسخگوی شماست؛ درباره تعرفه، جنس پارچه، زمان خشک شدن یا پیگیری اعزام بپرسید.'
+          : 'Welcome to TamizChi Concierge. Ask us about fabric safety, upfront rates, drying time, or dispatch tracking.',
     },
   ]);
 
   const quickReplies =
     lang === 'fa'
-      ? [
-          'قیمت مبل ۷ نفره چقدر است؟',
-          'مدت خشک شدن چقدر طول می‌کشد؟',
-          'ضمانت ۴۸ ساعته چطور کار می‌کند؟',
-          'آیا در کرج هم اعزام دارید؟',
-        ]
-      : [
-          'How much is a 7-seater sofa?',
-          'How long does drying take?',
-          'How does the 48h warranty work?',
-          'Do you cover Karaj?',
-        ];
+      ? ['تعرفه مبل ۷ نفره', 'زمان خشک شدن', 'ضمانت ۴۸ ساعته', 'پوشش مناطق کرج']
+      : ['7-seater sofa rate', 'Drying duration', '48h warranty', 'Karaj coverage'];
 
   const getAutoReply = (text: string) => {
     const t = text.toLowerCase();
-    if (t.includes('مبل') || t.includes('قیمت') || t.includes('sofa') || t.includes('much')) {
+    if (t.includes('مبل') || t.includes('تعرفه') || t.includes('sofa') || t.includes('rate')) {
       return lang === 'fa'
-        ? 'تعرفه مبل ۷ نفره هر نشیمن ۱۴۰٬۰۰۰ تومان (جمعاً ۹۸۰٬۰۰۰ تومان) است. پرداخت هم پس از اتمام کار و رضایت کامل شما انجام می‌شود. از صفحه «رزرو آنلاین» می‌توانید دقیق‌ترین محاسبه را ببینید.'
-        : 'Sofa cleaning is 140,000 Toman per seat (980,000 Toman for a 7-seater). You pay only after full satisfaction.';
+        ? 'شستشوی مبل ۷ نفره به ازای هر نشیمن ۱۴۰٬۰۰۰ تومان (جمعاً ۹۸۰٬۰۰۰ تومان) است. هیچ پیش‌پرداختی دریافت نمی‌شود و تسویه پس از رضایت شماست.'
+        : 'Sofa extraction is 140,000 Toman per seat (980,000 Toman for a 7-seater). Zero upfront payment — settle only after inspection.';
     }
     if (t.includes('خشک') || t.includes('dry')) {
       return lang === 'fa'
-        ? 'به دلیل مکش صنعتی دستگاه، مبلمان و خوشخواب ظرف ۴ تا ۸ ساعت کاملاً خشک می‌شوند. در صورت عجله، گزینه «فن خشک‌کن سریع» زمان را نصف می‌کند.'
-        : 'Thanks to industrial extraction, fabrics dry in 4–8 hours. Adding warm-air blowers cuts drying time in half.';
+        ? 'با مکش صنعتی سه مرحله‌ای بیش از ۹۰٪ رطوبت تخلیه شده و مبلمان بین ۴ تا ۸ ساعت خشک می‌شود. امکان افزودن فن خشک‌کن سریع نیز وجود دارد.'
+        : 'Three-stage vacuum extraction removes over 90% of moisture so upholstery dries within 4–8 hours.';
     }
     if (t.includes('ضمانت') || t.includes('warranty')) {
       return lang === 'fa'
-        ? 'تمام سفارش‌های تمیزچی دارای ضمانت ۴۸ ساعته هستند؛ اگر بعد از خشک شدن لکه‌ای دوباره ظاهر شود، تیم ما کاملاً رایگان برای شستشوی مجدد می‌آید.'
-        : 'Every booking includes a 48-hour free re-clean warranty if any stain resurfaces after drying.';
+        ? 'تمامی سفارش‌ها تا ۴۸ ساعت پس از خشک شدن دارای ضمانت کتبی شستشوی مجدد رایگان هستند.'
+        : 'Every booking carries a written 48-hour free re-clean warranty once dry.';
     }
     if (t.includes('کرج') || t.includes('karaj')) {
       return lang === 'fa'
-        ? 'بله! ما در تمام مناطق کرج (گوهردشت، عظیمیه، مهرشهر، جهانشهر، فردیس و گلشهر) تیم مقیم داریم و هیچ هزینه اضافه برون‌شهری دریافت نمی‌شود.'
-        : 'Yes! We have resident teams across all Karaj districts (Azimieh, Mehrshahr, Gohardasht, etc.) with zero inter-city surcharge.';
+        ? 'تیم‌های مقیم ما در عظیمیه، مهرشهر، گوهردشت، جهانشهر و فردیس بدون هزینه اضافه برون‌شهری فعال‌اند.'
+        : 'Our resident Karaj specialists cover Azimieh, Mehrshahr, Gohardasht & Jahanshahr with zero inter-city surcharge.';
     }
     return lang === 'fa'
-      ? 'پیام شما دریافت شد. کارشناس پشتیبانی تمیزچی (۰۹۱۲۷۹۵۳۲۵۱) ظرف ۲ دقیقه پاسخ می‌دهد یا می‌توانید مستقیم از بخش «پشتیبانی» تیکت رسمی ثبت کنید.'
-      : 'Message received! A TamizChi specialist (09127953251) will reply within 2 minutes, or you can open a formal ticket in Support.';
+      ? 'درخواست شما ثبت شد. خط مستقیم کارشناسی ۰۹۱۲۷۹۵۳۲۵۱ پاسخگوی فوری شماست یا از بخش پشتیبانی تیکت رسمی ثبت فرمایید.'
+      : 'Noted. Call our direct desk at 09127953251 or file a formal request on the Support page.';
   };
 
   const sendText = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;
-    const userMsg: ChatMsg = { id: `u-${Date.now()}`, sender: 'user', text: trimmed };
-    const botMsg: ChatMsg = { id: `b-${Date.now() + 1}`, sender: 'bot', text: getAutoReply(trimmed) };
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, sender: 'user', text: trimmed },
+      { id: `c-${Date.now() + 1}`, sender: 'concierge', text: getAutoReply(trimmed) },
+    ]);
     setInput('');
   };
+
+  const SendArrow = lang === 'fa' ? ArrowUpLeft : ArrowUpRight;
 
   return (
     <>
@@ -79,47 +74,47 @@ export function SupportChatDrawer() {
         <button
           type="button"
           onClick={() => setChatOpen(true)}
-          aria-label={lang === 'fa' ? 'گفتگوی آنلاین با پشتیبانی' : 'Open live support chat'}
-          className="fixed bottom-5 end-5 z-40 flex items-center gap-2.5 rounded-full bg-[var(--primary)] px-4 py-3 text-sm font-medium text-[var(--primary-foreground)] shadow-lg transition hover:bg-[var(--primary-hover)] cursor-pointer"
+          aria-label={lang === 'fa' ? 'پذیرش و گفتگوی آنلاین' : 'Open Concierge Chat'}
+          className="fixed bottom-5 end-5 z-40 inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 text-xs font-semibold text-[var(--foreground)] whitespace-nowrap leading-none shadow-lg transition hover:border-[var(--primary)] cursor-pointer"
         >
-          <MessageCircle className="h-4 w-4" />
-          <span className="hidden sm:inline">{lang === 'fa' ? 'پشتیبانی آنلاین' : 'Live Support'}</span>
+          <span className="size-2 rounded-full bg-[var(--primary)]" />
+          <MessageSquare className="size-3.5 text-[var(--primary)]" />
+          <span className="btn-label">{lang === 'fa' ? 'مشاوره آنلاین' : 'Concierge'}</span>
         </button>
       )}
 
       {chatOpen && (
-        <div className="fixed bottom-5 end-5 z-50 flex w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl glass-nav border border-[var(--border)]">
-          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--primary)] px-4 py-3 text-[var(--primary-foreground)]">
+        <div className="fixed bottom-5 end-5 z-50 flex w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl paper-elevated">
+          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--primary)] px-4 py-3.5 text-[var(--primary-foreground)]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
-                <Sparkles className="h-4 w-4" />
-              </div>
+              <BrandMark className="size-6" />
               <div>
-                <div className="text-sm font-semibold">
-                  {lang === 'fa' ? 'پشتیبانی زنده تمیزچی' : 'TamizChi Live Support'}
+                <div className="text-xs font-bold">
+                  {lang === 'fa' ? 'میز پذیرش و مشاوره تمیزچی' : 'TamizChi Concierge Desk'}
                 </div>
-                <div className="text-[11px] opacity-85">
-                  {lang === 'fa' ? 'پاسخگویی ۲۴ ساعته • میانگین ۲ دقیقه' : '24/7 Dispatch • Avg 2 min reply'}
+                <div className="text-[11px] opacity-80">
+                  {lang === 'fa' ? 'پاسخگویی شبانه‌روزی تهران و کرج' : '24/7 Tehran & Karaj Dispatch'}
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setChatOpen(false)}
-              className="rounded-full p-1.5 hover:bg-white/15 cursor-pointer"
+              aria-label="Close"
+              className="inline-flex size-7 items-center justify-center rounded-full hover:bg-white/15 cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="size-4" />
             </button>
           </div>
 
-          <div className="flex max-h-80 flex-col gap-3 overflow-y-auto bg-[var(--card)] p-4">
+          <div className="flex max-h-72 flex-col gap-2.5 overflow-y-auto bg-[var(--background)] p-4">
             {messages.map((m) => (
               <div
                 key={m.id}
-                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-6 ${
+                className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-6 ${
                   m.sender === 'user'
                     ? 'self-end bg-[var(--primary)] text-[var(--primary-foreground)]'
-                    : 'self-start bg-[var(--muted)] text-[var(--foreground)]'
+                    : 'self-start border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]'
                 }`}
               >
                 {m.text}
@@ -127,15 +122,15 @@ export function SupportChatDrawer() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] bg-[var(--background)] px-3 py-2">
+          <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] bg-[var(--card)] px-3 py-2.5">
             {quickReplies.map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => sendText(q)}
-                className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition hover:border-[var(--primary)] hover:text-[var(--foreground)] cursor-pointer"
+                className="inline-flex h-7 items-center rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 text-[11px] whitespace-nowrap leading-none text-[var(--muted-foreground)] transition hover:border-[var(--primary)] hover:text-[var(--foreground)] cursor-pointer"
               >
-                {q}
+                <span className="btn-label">{q}</span>
               </button>
             ))}
           </div>
@@ -151,23 +146,24 @@ export function SupportChatDrawer() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={lang === 'fa' ? 'پیام خود را بنویسید...' : 'Type your question...'}
-              className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              placeholder={lang === 'fa' ? 'پرسش خود را بنویسید...' : 'Write your question...'}
+              className="h-9 flex-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
             />
             <button
               type="submit"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] cursor-pointer"
+              aria-label="Send"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] cursor-pointer"
             >
-              <Send className="h-3.5 w-3.5" />
+              <SendArrow className="size-4" />
             </button>
           </form>
 
           <a
             href="tel:+989127953251"
-            className="flex items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--muted)] py-2 text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--primary)]"
+            className="flex h-8 items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--muted)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
-            <PhoneCall className="h-3.5 w-3.5" />
-            <span className="tabular-nums">09127953251</span>
+            <Phone className="size-3" />
+            <span className="tabular-nums" dir="ltr">0912 795 3251</span>
           </a>
         </div>
       )}
