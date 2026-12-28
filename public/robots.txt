@@ -1,0 +1,43 @@
+# TamizChi (تمیزچی) — Robots & AI Search Crawler Policy
+# Explicitly welcomes Google, Bing, and AI Search / LLM Crawlers for high-trust discovery
+
+User-agent: *
+Allow: /
+Disallow: /admin/private-api
+
+# Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Generative Engine Crawlers (ChatGPT, Gemini, Perplexity, Claude)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://tamizchi.com/sitemap.xml
+# Machine-readable LLM discovery files:
+# https://tamizchi.com/llms.txt
+# https://tamizchi.com/llms-full.txt

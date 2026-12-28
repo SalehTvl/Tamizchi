@@ -1,0 +1,103 @@
+/* Refined oklch color system inspired by calm editorial & Scandinavian craft */
+:root,
+.tamizchi-theme {
+  color-scheme: light;
+  --hue-rose: 12;
+  --hue-orange: 43;
+  --hue-amber: 75;
+  --hue-emerald: 155;
+  --hue-teal: 179;
+  --hue-sky: 226;
+  --hue-slate: 248;
+
+  --chroma-rose: 0.168;
+  --chroma-amber: 0.108;
+  --chroma-emerald: 0.108;
+  --chroma-teal: 0.084;
+  --chroma-sky: 0.085;
+  --chroma-slate: 0.022;
+
+  --theme-hue: 166;
+  --surface-chroma: 0.011;
+  --palette-strength: 0.96;
+  --chrome-hue: var(--hue-teal);
+  --chrome-chroma: var(--chroma-teal);
+
+  --page-l: 0.972;
+  --card-l: 0.998;
+  --subtle-l: 0.954;
+  --ink-l: 0.205;
+  --muted-ink-l: 0.455;
+  --stroke-l: 0.885;
+  --soft-l: 0.946;
+  --solid-l: 0.465;
+  --solid-ink-l: 0.994;
+  --color-ink-l: 0.315;
+  --ring-l: 0.52;
+
+  --background: oklch(var(--page-l) calc(var(--surface-chroma) * 0.65) var(--theme-hue));
+  --foreground: oklch(var(--ink-l) calc(var(--surface-chroma) * 0.6) var(--theme-hue));
+  --card: oklch(var(--card-l) 0 var(--theme-hue));
+  --card-foreground: var(--foreground);
+  --muted: oklch(var(--subtle-l) var(--surface-chroma) var(--theme-hue));
+  --muted-foreground: oklch(var(--muted-ink-l) var(--surface-chroma) var(--theme-hue));
+  --border: oklch(var(--stroke-l) var(--surface-chroma) var(--theme-hue));
+  --primary: oklch(var(--solid-l) calc(var(--chrome-chroma) * var(--palette-strength)) var(--chrome-hue));
+  --primary-hover: oklch(calc(var(--solid-l) - 0.045) calc(var(--chrome-chroma) * var(--palette-strength)) var(--chrome-hue));
+  --primary-foreground: oklch(var(--solid-ink-l) 0 var(--chrome-hue));
+  --accent: oklch(var(--soft-l) calc(var(--chrome-chroma) * 0.16) var(--chrome-hue));
+  --accent-foreground: oklch(var(--color-ink-l) calc(var(--chrome-chroma) * 0.64) var(--chrome-hue));
+  --ring: oklch(var(--ring-l) calc(var(--chrome-chroma) * 0.78) var(--chrome-hue));
+
+  --success: oklch(0.49 0.108 var(--hue-emerald));
+  --success-soft: oklch(0.945 0.025 var(--hue-emerald));
+  --success-ink: oklch(0.32 0.075 var(--hue-emerald));
+
+  --warning: oklch(0.62 0.118 var(--hue-amber));
+  --warning-soft: oklch(0.955 0.028 var(--hue-amber));
+  --warning-ink: oklch(0.36 0.07 var(--hue-amber));
+
+  --destructive: oklch(0.51 0.165 var(--hue-rose));
+  --destructive-soft: oklch(0.95 0.028 var(--hue-rose));
+  --destructive-ink: oklch(0.36 0.11 var(--hue-rose));
+
+  --info: oklch(0.5 0.09 var(--hue-sky));
+  --info-soft: oklch(0.95 0.02 var(--hue-sky));
+  --info-ink: oklch(0.34 0.06 var(--hue-sky));
+
+  --glass-edge: color-mix(in oklch, var(--border) 74%, var(--primary));
+  --glass-glint: oklch(1 0 0 / 82%);
+  --glass-shadow: oklch(0.24 0.01 166 / 9%);
+  --glass-canvas: color-mix(in oklch, var(--background) 88%, var(--accent));
+}
+
+.tamizchi-theme[data-mode="dark"] {
+  color-scheme: dark;
+  --page-l: 0.175;
+  --card-l: 0.215;
+  --subtle-l: 0.245;
+  --ink-l: 0.962;
+  --muted-ink-l: 0.74;
+  --stroke-l: 0.34;
+  --soft-l: 0.275;
+  --solid-l: 0.72;
+  --solid-ink-l: 0.14;
+  --color-ink-l: 0.9;
+
+  --primary: oklch(var(--solid-l) calc(var(--chrome-chroma) * 0.76) var(--chrome-hue));
+  --primary-hover: oklch(calc(var(--solid-l) + 0.04) calc(var(--chrome-chroma) * 0.78) var(--chrome-hue));
+  --accent: oklch(var(--soft-l) calc(var(--chrome-chroma) * 0.24) var(--chrome-hue));
+  --accent-foreground: oklch(var(--color-ink-l) calc(var(--chrome-chroma) * 0.3) var(--chrome-hue));
+
+  --success-soft: oklch(0.27 0.032 var(--hue-emerald));
+  --success-ink: oklch(0.86 0.065 var(--hue-emerald));
+  --warning-soft: oklch(0.28 0.035 var(--hue-amber));
+  --warning-ink: oklch(0.88 0.07 var(--hue-amber));
+  --destructive-soft: oklch(0.28 0.045 var(--hue-rose));
+  --destructive-ink: oklch(0.87 0.08 var(--hue-rose));
+  --info-soft: oklch(0.27 0.03 var(--hue-sky));
+  --info-ink: oklch(0.86 0.055 var(--hue-sky));
+
+  --glass-glint: oklch(1 0 0 / 10%);
+  --glass-shadow: oklch(0 0 0 / 38%);
+}

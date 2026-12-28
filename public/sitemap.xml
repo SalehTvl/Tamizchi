@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://tamizchi.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamizchi.com/" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/services?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/pricing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/pricing?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/booking</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/booking" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/booking?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/coverage</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/coverage" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/coverage?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/projects" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/projects?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/reviews</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/reviews" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/reviews?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/blog?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tamizchi.com/support</loc>
+    <xhtml:link rel="alternate" hreflang="fa-IR" href="https://tamizchi.com/support" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamizchi.com/support?lang=en" />
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
