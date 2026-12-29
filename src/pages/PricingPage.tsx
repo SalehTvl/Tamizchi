@@ -3,7 +3,7 @@ import { ArrowUpLeft, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { calcServiceLine, formatCurrency, formatNumber } from '../utils/format';
-import { ButtonLink, Kicker } from '../components/ui/Primitives';
+import { ButtonLink } from '../components/ui/Primitives';
 import type { ServiceCategory } from '../types';
 
 export function PricingPage() {
@@ -61,30 +61,29 @@ export function PricingPage() {
   const DirectionalArrow = lang === 'fa' ? ArrowUpLeft : ArrowUpRight;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:py-16">
-      <div className="max-w-3xl space-y-4">
-        <Kicker>{lang === 'fa' ? 'شفافیت مطلق تعرفه‌ها' : 'OFFICIAL TARIFF LEDGER'}</Kicker>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      <div className="max-w-3xl space-y-3 sm:space-y-4">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           {lang === 'fa' ? 'فهرست تعرفه رسمی و محاسبه‌گر آنلاین' : 'Upfront Rate Card & Live Estimator'}
         </h1>
-        <p className="text-sm leading-8 text-[var(--muted-foreground)]">
+        <p className="text-[13.5px] leading-7 text-[var(--muted-foreground)] sm:text-sm sm:leading-8">
           {lang === 'fa'
             ? 'هیچ هزینه پنهانی در محل اعلام نمی‌شود. تعداد نشیمن یا متراژ را وارد کنید تا مبلغ دقیق به همراه تخفیف خودکار ۱۵٪ موکت بالای ۲۰۰ متر محاسبه شود.'
             : 'Zero doorstep surprises. Adjust quantities below to calculate your exact invoice, including the automatic 15% discount on moquette above 200 m².'}
         </p>
       </div>
 
-      {/* Clean Segmented Filter */}
-      <div className="flex flex-wrap gap-2">
+      {/* Horizontal-Scrollable Rectangular Filter Tabs on Mobile, Wrapped on sm+ */}
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setFilter(tab.id)}
-            className={`inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-4 text-xs font-semibold whitespace-nowrap leading-none transition cursor-pointer ${
+            className={`inline-flex h-10 shrink-0 items-center justify-center rounded-[5px] border px-4 text-xs font-semibold whitespace-nowrap leading-none transition cursor-pointer ${
               filter === tab.id
-                ? 'border-transparent bg-[var(--primary)] text-[var(--primary-foreground)]'
-                : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                ? 'border-transparent bg-[var(--ink-action)] text-[var(--ink-action-foreground)]'
+                : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             <span className="btn-label">{lang === 'fa' ? tab.fa : tab.en}</span>
@@ -92,9 +91,9 @@ export function PricingPage() {
         ))}
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-12">
-        {/* Hairline Ledger Table */}
-        <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl paper-panel lg:col-span-8">
+      <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
+        {/* Crisp Rate Card */}
+        <div className="divide-y divide-[var(--border)] overflow-hidden rounded-[12px] paper-panel lg:col-span-8">
           {visibleServices.map((s) => {
             const qty = quantities[s.id] ?? 0;
             const step = s.id === 'moquette' ? 25 : s.category === 'carpet' ? 6 : 1;
@@ -102,15 +101,15 @@ export function PricingPage() {
             return (
               <div
                 key={s.id}
-                className={`flex flex-col justify-between gap-4 px-5 py-4 transition sm:flex-row sm:items-center ${
-                  qty > 0 ? 'bg-[var(--accent)]/35' : ''
+                className={`flex flex-col justify-between gap-3.5 px-4 py-4 transition sm:flex-row sm:items-center sm:px-5 ${
+                  qty > 0 ? 'bg-[var(--surface)]' : ''
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-sm font-bold">{lang === 'fa' ? s.nameFa : s.nameEn}</h3>
                     {s.popular && (
-                      <span className="rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--foreground)]">
+                      <span className="rounded-[4px] bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--foreground)]">
                         {lang === 'fa' ? 'پرتقاضا' : 'Popular'}
                       </span>
                     )}

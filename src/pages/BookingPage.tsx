@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { COVERAGE_ZONES } from '../data/mockData';
 import { calcServiceLine, formatCurrency, formatNumber } from '../utils/format';
-import { Button, ButtonLink, Kicker } from '../components/ui/Primitives';
+import { Button, ButtonLink } from '../components/ui/Primitives';
 import type { Booking } from '../types';
 
 const DATES = [
@@ -176,31 +176,30 @@ export function BookingPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6">
-      {/* Header & Clean Numbered Stepper */}
-      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border)] pb-6">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
+      {/* Header & Responsive Rectangular Stepper */}
+      <div className="flex flex-col justify-between gap-5 border-b border-[var(--border)] pb-6 lg:flex-row lg:items-end">
         <div className="space-y-2">
-          <Kicker>{lang === 'fa' ? 'پذیرش و رزرو آنلاین' : 'CONCIERGE SCHEDULING'}</Kicker>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
             {lang === 'fa' ? 'زمان‌بندی اعزام متخصص در محل' : 'Schedule Your On-Site Specialist'}
           </h1>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
           {[
-            { num: 1 as const, fa: '۰۱ خدمات', en: '01 Services' },
-            { num: 2 as const, fa: '۰۲ زمان و متخصص', en: '02 Schedule' },
-            { num: 3 as const, fa: '۰۳ آدرس و تأیید', en: '03 Address' },
+            { num: 1 as const, fa: 'خدمات', en: 'Services' },
+            { num: 2 as const, fa: 'زمان و متخصص', en: 'Schedule' },
+            { num: 3 as const, fa: 'آدرس و تأیید', en: 'Address' },
           ].map((s) => (
             <button
               key={s.num}
               type="button"
               onClick={() => setStep(s.num)}
-              className={`inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-4 text-xs font-semibold whitespace-nowrap leading-none transition cursor-pointer ${
+              className={`inline-flex h-10 shrink-0 items-center justify-center rounded-[5px] border px-2.5 text-[11.5px] font-semibold whitespace-nowrap leading-none transition sm:px-4 sm:text-xs cursor-pointer ${
                 step === s.num
-                  ? 'border-transparent bg-[var(--primary)] text-[var(--primary-foreground)]'
+                  ? 'border-transparent bg-[var(--ink-action)] text-[var(--ink-action-foreground)]'
                   : step > s.num
-                    ? 'border-[var(--primary)]/30 bg-[var(--accent)] text-[var(--accent-foreground)]'
+                    ? 'border-[var(--foreground)]/25 bg-[var(--surface)] text-[var(--foreground)]'
                     : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'
               }`}
             >
@@ -210,11 +209,11 @@ export function BookingPage() {
         </div>
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-12">
+      <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           {/* STEP 1 */}
           {step === 1 && (
-            <div className="space-y-6 rounded-2xl p-6 paper-panel">
+            <div className="space-y-6 rounded-[12px] p-4 paper-panel sm:p-6">
               <h2 className="text-base font-bold">
                 {lang === 'fa' ? 'انتخاب اقلام و تعداد' : 'Select Textiles & Quantities'}
               </h2>
@@ -223,8 +222,8 @@ export function BookingPage() {
                   const qty = quantities[s.id] ?? 0;
                   const delta = s.id === 'moquette' ? 25 : s.category === 'carpet' ? 6 : 1;
                   return (
-                    <div key={s.id} className="flex items-center justify-between gap-4 py-3.5">
-                      <div>
+                    <div key={s.id} className="flex items-center justify-between gap-3 py-3.5 sm:gap-4">
+                      <div className="min-w-0">
                         <div className="text-xs font-bold sm:text-sm">{lang === 'fa' ? s.nameFa : s.nameEn}</div>
                         <div className="mt-0.5 text-xs text-[var(--muted-foreground)] tabular-nums">
                           {formatCurrency(s.price, lang)} / {lang === 'fa' ? s.unitFa : s.unitEn}
@@ -236,11 +235,11 @@ export function BookingPage() {
                           onClick={() =>
                             setQuantities((p) => ({ ...p, [s.id]: Math.max(0, (p[s.id] ?? 0) - delta) }))
                           }
-                          className="inline-flex size-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--background)] cursor-pointer"
+                          className="inline-flex size-9 items-center justify-center rounded-[5px] border border-[var(--border)] bg-[var(--background)] cursor-pointer"
                         >
                           <Minus className="size-3.5" />
                         </button>
-                        <span className="w-8 text-center text-xs font-bold tabular-nums">
+                        <span className="w-7 text-center text-xs font-bold tabular-nums sm:w-8">
                           {formatNumber(qty, lang)}
                         </span>
                         <button
@@ -248,7 +247,7 @@ export function BookingPage() {
                           onClick={() =>
                             setQuantities((p) => ({ ...p, [s.id]: (p[s.id] ?? 0) + delta }))
                           }
-                          className="inline-flex size-8 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+                          className="inline-flex size-9 items-center justify-center rounded-[5px] bg-[var(--ink-action)] text-[var(--ink-action-foreground)] cursor-pointer"
                         >
                           <Plus className="size-3.5" />
                         </button>

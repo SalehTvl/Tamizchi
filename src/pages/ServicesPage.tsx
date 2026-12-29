@@ -2,7 +2,7 @@ import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { formatCurrency } from '../utils/format';
-import { ButtonLink, Kicker } from '../components/ui/Primitives';
+import { ButtonLink } from '../components/ui/Primitives';
 
 export function ServicesPage() {
   const { lang, services } = useApp();
@@ -69,55 +69,54 @@ export function ServicesPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-20 px-4 py-12 sm:px-6 lg:py-16">
-      {/* Editorial Header */}
-      <div className="max-w-3xl space-y-4">
-        <Kicker>{lang === 'fa' ? 'فهرست تخصصی خدمات' : 'SERVICE SPECIFICATIONS'}</Kicker>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+    <div className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+      {/* Clean Page Header */}
+      <div className="max-w-3xl space-y-3 sm:space-y-4">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           {lang === 'fa'
             ? 'مراقبت تخصصی پارچه و فرش در محل، با استاندارد هتلی'
             : 'Hospitality-grade fabric & rug care, performed on-site'}
         </h1>
-        <p className="text-sm leading-8 text-[var(--muted-foreground)] sm:text-[15px]">
+        <p className="text-[13.5px] leading-7 text-[var(--muted-foreground)] sm:text-[15px] sm:leading-8">
           {lang === 'fa'
             ? 'از مبلمان لینن ظریف منزلتان تا قراردادهای شبانه هتل‌ها و دفاتر اداری در تهران و کرج؛ هر سرویس با پروتکل اختصاصی و ضمانت ۴۸ ساعته اجرا می‌شود.'
             : 'From residential linen sofas to overnight maintenance contracts for Tehran & Karaj hotels and offices, every assignment follows a strict fiber-safe protocol.'}
         </p>
       </div>
 
-      {/* Editorial Service Chapters */}
-      <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+      {/* Responsive Service Chapters */}
+      <div className="space-y-8 sm:space-y-10">
         {chapters.map((ch, idx) => {
           const catItems = services.filter((s) => s.category === ch.key);
           return (
-            <section key={ch.key} className="grid gap-10 py-14 lg:grid-cols-12 lg:items-start">
+            <section
+              key={ch.key}
+              className="grid gap-6 rounded-[16px] border border-[var(--border)] bg-[var(--card)] p-4 sm:gap-8 sm:p-6 lg:grid-cols-12 lg:items-start lg:gap-10 lg:p-8"
+            >
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--card)]">
+                <div className="overflow-hidden rounded-[12px] bg-[var(--surface)]">
                   <img
                     src={ch.img}
                     alt={lang === 'fa' ? ch.titleFa : ch.titleEn}
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover sm:aspect-[4/3]"
                   />
                 </div>
               </div>
 
-              <div className="space-y-6 lg:col-span-7">
-                <div className="space-y-3">
-                  <span className="text-xs font-bold tracking-widest text-[var(--brass)] tabular-nums">
-                    {ch.num}
-                  </span>
-                  <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <div className="space-y-5 lg:col-span-7 lg:space-y-6">
+                <div className="space-y-2.5 sm:space-y-3">
+                  <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
                     {lang === 'fa' ? ch.titleFa : ch.titleEn}
                   </h2>
-                  <p className="text-xs leading-7 text-[var(--muted-foreground)] sm:text-sm">
+                  <p className="text-[13px] leading-7 text-[var(--muted-foreground)] sm:text-sm">
                     {lang === 'fa' ? ch.descFa : ch.descEn}
                   </p>
                 </div>
 
-                <ul className="grid gap-2 border-y border-[var(--border)] py-4 sm:grid-cols-3">
+                <ul className="grid grid-cols-1 gap-2 border-y border-[var(--border)] py-4 sm:grid-cols-3">
                   {(lang === 'fa' ? ch.specsFa : ch.specsEn).map((sp) => (
-                    <li key={sp} className="text-xs font-medium leading-5 text-[var(--foreground)]">
-                      — {sp}
+                    <li key={sp} className="text-xs font-medium leading-6 text-[var(--foreground)]">
+                      {sp}
                     </li>
                   ))}
                 </ul>

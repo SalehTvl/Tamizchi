@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { BookingStatusBadge, TicketStatusBadge } from '../components/StatusBadge';
 import { formatCurrency } from '../utils/format';
-import { Button, ButtonLink, Kicker } from '../components/ui/Primitives';
+import { Button, ButtonLink } from '../components/ui/Primitives';
 
 export function CustomerPortalPage() {
   const { lang, bookings, tickets, rescheduleBooking, updateBookingStatus, addReview } = useApp();
@@ -27,12 +27,11 @@ export function CustomerPortalPage() {
   const pastBookings = bookings.filter((b) => ['completed', 'cancelled'].includes(b.status));
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12 lg:px-8">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end">
         <div className="space-y-2">
-          <Kicker>{lang === 'fa' ? 'حساب کاربری مشتری' : 'CLIENT WORKSPACE'}</Kicker>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
             {lang === 'fa' ? 'پنل مشتری — سارا فرهادی' : 'Client Portal — Sara Farhadi'}
           </h1>
           <p className="text-xs text-[var(--muted-foreground)]">
@@ -41,12 +40,12 @@ export function CustomerPortalPage() {
               : 'Zafaraniyeh, Tehran • 09124829104 • Seasonal Care Plan Active'}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
-          <ButtonLink to="/booking" variant="primary" size="md">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+          <ButtonLink to="/booking" variant="primary" size="md" className="w-full sm:w-auto">
             <Plus className="size-4" />
             <span className="btn-label">{lang === 'fa' ? 'رزرو نوبت جدید' : 'New Appointment'}</span>
           </ButtonLink>
-          <ButtonLink to="/support" variant="outline" size="md">
+          <ButtonLink to="/support" variant="outline" size="md" className="w-full sm:w-auto">
             <span className="btn-label">{lang === 'fa' ? 'ضمانت ۴۸ ساعته' : '48h Warranty'}</span>
           </ButtonLink>
         </div>

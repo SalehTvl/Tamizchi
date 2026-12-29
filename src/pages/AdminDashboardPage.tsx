@@ -99,7 +99,7 @@ export function AdminDashboardPage() {
               <span className="size-2 rounded-full bg-[var(--success)]" title="Live" />
             </div>
 
-            <nav className="space-y-1">
+            <nav className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:space-y-1 lg:overflow-visible lg:pb-0">
               {navItems.map((item) => {
                 const active = tab === item.id;
                 return (
@@ -107,22 +107,19 @@ export function AdminDashboardPage() {
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`flex h-10 w-full items-center justify-between rounded-xl px-3 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                    className={`flex h-10 shrink-0 items-center justify-between gap-2 rounded-[6px] px-3 text-xs font-medium whitespace-nowrap transition lg:w-full cursor-pointer ${
                       active
-                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
-                        : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+                        ? 'bg-[var(--ink-action)] text-[var(--ink-action-foreground)] font-semibold'
+                        : 'bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] lg:bg-transparent lg:hover:bg-[var(--surface)]'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      <span className="text-[10px] opacity-65 tabular-nums">{item.num}</span>
-                      <span className="btn-label">{lang === 'fa' ? item.fa : item.en}</span>
-                    </span>
+                    <span className="btn-label">{lang === 'fa' ? item.fa : item.en}</span>
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
-                        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums ${
+                        className={`inline-flex h-5 min-w-5 items-center justify-center rounded-[4px] px-1.5 text-[10px] font-bold tabular-nums ${
                           active
                             ? 'bg-white/20 text-white'
-                            : 'bg-[var(--muted)] text-[var(--foreground)]'
+                            : 'bg-[var(--card)] text-[var(--foreground)]'
                         }`}
                       >
                         {formatNumber(item.badge, lang)}
