@@ -1,79 +1,99 @@
-/* Warm Editorial Palette — Alabaster Limewash, Travertine Stone & Deep Persian Cypress */
+/* Modern Iranian Consumer-Grade Minimalism — Pure White, Jet Black & Signal Orange */
 :root,
 .tamizchi-theme {
   color-scheme: light;
 
-  /* Warm organic surfaces (zero sterile blue-gray or clinical mint) */
-  --background: oklch(0.976 0.007 84);
-  --foreground: oklch(0.205 0.012 68);
-  --card: oklch(0.994 0.004 84);
-  --card-foreground: var(--foreground);
-  --muted: oklch(0.946 0.011 80);
-  --muted-foreground: oklch(0.46 0.014 70);
-  --border: oklch(0.885 0.012 78);
+  /* Crisp Pure White Canvas & Soft Neutral Banding */
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --surface: #f5f5f5;
+  --muted: #f5f5f5;
+  --muted-foreground: #616161;
+  --border: #e5e5e5;
+  --border-strong: #111111;
 
-  /* Deep Persian Cypress & Warm Brass accents */
-  --primary: oklch(0.345 0.056 164);
-  --primary-hover: oklch(0.295 0.052 164);
-  --primary-foreground: oklch(0.985 0.005 84);
+  /* Brand Accent — Vivid Signal Orange (Header CTA & Key Accents) */
+  --primary: #e8501c;
+  --primary-hover: #cf4314;
+  --primary-foreground: #ffffff;
 
-  --accent: oklch(0.935 0.018 160);
-  --accent-foreground: oklch(0.285 0.052 164);
-  --brass: oklch(0.56 0.082 72);
-  --ring: oklch(0.42 0.058 164);
+  /* Confident Jet Black Action Surface (Hero & Section Primary CTAs) */
+  --ink-action: #111111;
+  --ink-action-hover: #292929;
+  --ink-action-foreground: #ffffff;
 
-  /* Semantic status tokens — muted & editorial */
-  --success: oklch(0.45 0.085 156);
-  --success-soft: oklch(0.938 0.022 156);
-  --success-ink: oklch(0.30 0.062 156);
+  --accent: #f5f5f5;
+  --accent-foreground: #111111;
+  --brass: #616161;
+  --ring: #111111;
 
-  --warning: oklch(0.58 0.105 74);
-  --warning-soft: oklch(0.948 0.026 76);
-  --warning-ink: oklch(0.36 0.068 72);
+  /* Technical Semantic Status Tokens */
+  --success: #1f6f4a;
+  --success-soft: #eaf4ee;
+  --success-ink: #164e34;
 
-  --destructive: oklch(0.49 0.145 20);
-  --destructive-soft: oklch(0.945 0.024 20);
-  --destructive-ink: oklch(0.35 0.10 20);
+  --warning: #a86408;
+  --warning-soft: #fdf4e6;
+  --warning-ink: #754505;
 
-  --info: oklch(0.46 0.065 225);
-  --info-soft: oklch(0.942 0.016 225);
-  --info-ink: oklch(0.32 0.052 225);
+  --destructive: #b92b27;
+  --destructive-soft: #fbeceb;
+  --destructive-ink: #821d1a;
 
-  --nav-bg: oklch(0.992 0.005 84 / 86%);
-  --nav-edge: oklch(0.865 0.013 78);
-  --nav-shadow: oklch(0.20 0.01 68 / 6%);
+  --info: #3e3e3a;
+  --info-soft: #efefef;
+  --info-ink: #111111;
+
+  --nav-bg: #ffffff;
+  --nav-edge: #eeeeee;
+  --nav-shadow: transparent;
 }
 
 .tamizchi-theme[data-mode="dark"] {
   color-scheme: dark;
 
-  --background: oklch(0.168 0.008 68);
-  --foreground: oklch(0.952 0.008 82);
-  --card: oklch(0.206 0.009 68);
-  --card-foreground: var(--foreground);
-  --muted: oklch(0.242 0.010 68);
-  --muted-foreground: oklch(0.71 0.012 76);
-  --border: oklch(0.305 0.012 70);
+  --background: #0d0d0d;
+  --foreground: #f5f5f5;
+  --card: #161616;
+  --card-foreground: #f5f5f5;
+  --surface: #141414;
+  --muted: #1b1b1b;
+  --muted-foreground: #a3a3a3;
+  --border: #262626;
+  --border-strong: #f5f5f5;
 
-  --primary: oklch(0.79 0.056 160);
-  --primary-hover: oklch(0.84 0.056 160);
-  --primary-foreground: oklch(0.16 0.015 164);
+  --primary: #f05a28;
+  --primary-hover: #ff6e3d;
+  --primary-foreground: #ffffff;
 
-  --accent: oklch(0.265 0.024 162);
-  --accent-foreground: oklch(0.88 0.042 160);
-  --brass: oklch(0.76 0.08 76);
-  --ring: oklch(0.74 0.055 160);
+  --ink-action: #f5f5f5;
+  --ink-action-hover: #e0e0e0;
+  --ink-action-foreground: #111111;
 
-  --success-soft: oklch(0.26 0.028 156);
-  --success-ink: oklch(0.85 0.055 156);
-  --warning-soft: oklch(0.27 0.032 74);
-  --warning-ink: oklch(0.86 0.065 74);
-  --destructive-soft: oklch(0.27 0.04 20);
-  --destructive-ink: oklch(0.86 0.075 20);
-  --info-soft: oklch(0.26 0.026 225);
-  --info-ink: oklch(0.85 0.048 225);
+  --accent: #1f1f1f;
+  --accent-foreground: #f5f5f5;
+  --brass: #a3a3a3;
+  --ring: #f5f5f5;
 
-  --nav-bg: oklch(0.20 0.009 68 / 86%);
-  --nav-edge: oklch(0.32 0.012 70);
-  --nav-shadow: oklch(0 0 0 / 36%);
+  --success: #45a877;
+  --success-soft: #162920;
+  --success-ink: #8cd8b0;
+
+  --warning: #d99734;
+  --warning-soft: #2b2214;
+  --warning-ink: #f0c070;
+
+  --destructive: #e0524e;
+  --destructive-soft: #2b1716;
+  --destructive-ink: #f59b98;
+
+  --info: #b5b5ad;
+  --info-soft: #22221f;
+  --info-ink: #f5f5f5;
+
+  --nav-bg: #0d0d0d;
+  --nav-edge: #222222;
+  --nav-shadow: transparent;
 }

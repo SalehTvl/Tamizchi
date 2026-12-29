@@ -84,13 +84,13 @@ export function ProjectsPage() {
         </div>
 
         <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border)] lg:col-span-7">
-          <img src="/images/hero-sofa.jpg" alt="After cleaning" className="h-full w-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`} alt="After cleaning" className="h-full w-full object-cover" />
           <div
             className="absolute inset-0 overflow-hidden"
             style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
           >
             <img
-              src="/images/hero-sofa.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`}
               alt="Before cleaning"
               className="h-full w-full object-cover brightness-[0.75] contrast-[0.9] sepia-[0.35]"
             />

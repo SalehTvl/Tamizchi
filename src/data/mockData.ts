@@ -582,7 +582,7 @@ export const PROJECTS: ProjectCase[] = [
     summaryEn: 'Deep coffee & oil stain removal via 3-stage dry-foam extraction preserving linen weave.',
     stainTypeFa: 'لکه قهوه و تیرگی نشیمن',
     stainTypeEn: 'Coffee & seat darkening',
-    image: '/images/hero-sofa.jpg',
+    image: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
     clientType: 'residential',
   },
   {
@@ -598,7 +598,7 @@ export const PROJECTS: ProjectCase[] = [
     summaryEn: 'Colorfastness test, German pH-neutral shampoo, and fringe brightening on-site.',
     stainTypeFa: 'تیرگی پاخور و لکه آبمیوه',
     stainTypeEn: 'Traffic dullness & juice stain',
-    image: '/images/service-rug.jpg',
+    image: `${import.meta.env.BASE_URL}images/service-rug.jpg`,
     clientType: 'residential',
   },
   {
@@ -614,7 +614,7 @@ export const PROJECTS: ProjectCase[] = [
     summaryEn: 'Allergen, dust-mite & moisture mark removal using dry steam and high-vacuum extraction.',
     stainTypeFa: 'لکه رطوبتی و بوگیری عمیق',
     stainTypeEn: 'Moisture rings & deep deodorizing',
-    image: '/images/service-mattress.jpg',
+    image: `${import.meta.env.BASE_URL}images/service-mattress.jpg`,
     clientType: 'commercial',
   },
   {
@@ -630,7 +630,7 @@ export const PROJECTS: ProjectCase[] = [
     summaryEn: 'Overnight low-moisture rotary scrubbing ready for next-morning executive meetings.',
     stainTypeFa: 'رد تردد سنگین و لکه تونر',
     stainTypeEn: 'Heavy foot traffic & toner marks',
-    image: '/images/hero-sofa.jpg',
+    image: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
     clientType: 'commercial',
   },
 ];
@@ -658,7 +658,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTimeMinutes: 5,
     dateFa: '۲۵ آذر ۱۴۰۵',
     dateEn: 'Dec 16, 2026',
-    image: '/images/hero-sofa.jpg',
+    image: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
     seoKeywords: ['مبل شویی در محل تهران', 'شستشوی مبل لینن', 'قیمت مبل شویی ۱۴۰۵', 'on-site sofa cleaning Tehran'],
   },
   {
@@ -681,7 +681,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTimeMinutes: 4,
     dateFa: '۱۴ آذر ۱۴۰۵',
     dateEn: 'Dec 5, 2026',
-    image: '/images/service-rug.jpg',
+    image: `${import.meta.env.BASE_URL}images/service-rug.jpg`,
     seoKeywords: ['قالیشویی در محل تهران', 'شستشوی فرش دستباف', 'Persian rug cleaning Tehran'],
   },
   {
@@ -704,7 +704,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTimeMinutes: 4,
     dateFa: '۲ آذر ۱۴۰۵',
     dateEn: 'Nov 23, 2026',
-    image: '/images/service-mattress.jpg',
+    image: `${import.meta.env.BASE_URL}images/service-mattress.jpg`,
     seoKeywords: ['شستشوی خوشخواب در محل', 'لکه گیری خوشخواب', 'mattress cleaning Tehran Karaj'],
   },
 ];
