@@ -75,25 +75,25 @@ export function SupportChatDrawer() {
           type="button"
           onClick={() => setChatOpen(true)}
           aria-label={lang === 'fa' ? 'پذیرش و گفتگوی آنلاین' : 'Open Concierge Chat'}
-          className="fixed bottom-5 end-5 z-40 inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-4 text-xs font-semibold text-[var(--foreground)] whitespace-nowrap leading-none shadow-lg transition hover:border-[var(--primary)] cursor-pointer"
+          className="fixed bottom-4 end-4 z-40 inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[var(--border)] bg-[var(--card)] px-3.5 text-xs font-bold text-[var(--foreground)] whitespace-nowrap leading-none shadow-[0_6px_24px_rgba(0,0,0,0.1)] transition hover:border-[var(--foreground)] sm:bottom-5 sm:end-5 sm:px-4 cursor-pointer"
         >
           <span className="size-2 rounded-full bg-[var(--primary)]" />
-          <MessageSquare className="size-3.5 text-[var(--primary)]" />
+          <MessageSquare className="size-3.5 text-[var(--foreground)]" />
           <span className="btn-label">{lang === 'fa' ? 'مشاوره آنلاین' : 'Concierge'}</span>
         </button>
       )}
 
       {chatOpen && (
-        <div className="fixed bottom-5 end-5 z-50 flex w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl paper-elevated">
-          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--primary)] px-4 py-3.5 text-[var(--primary-foreground)]">
+        <div className="fixed inset-x-3 bottom-3 z-50 flex max-h-[calc(100dvh-5rem)] flex-col overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--card)] shadow-[0_16px_48px_rgba(0,0,0,0.16)] sm:inset-x-auto sm:bottom-5 sm:end-5 sm:w-[370px]">
+          <div className="flex items-center justify-between bg-[#111111] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <BrandMark className="size-6" />
+              <BrandMark className="h-3.5 w-5 text-white" />
               <div>
                 <div className="text-xs font-bold">
                   {lang === 'fa' ? 'میز پذیرش و مشاوره تمیزچی' : 'TamizChi Concierge Desk'}
                 </div>
-                <div className="text-[11px] opacity-80">
-                  {lang === 'fa' ? 'پاسخگویی شبانه‌روزی تهران و کرج' : '24/7 Tehran & Karaj Dispatch'}
+                <div className="text-[11px] text-neutral-300">
+                  {lang === 'fa' ? 'پاسخگویی تهران و کرج' : 'Tehran & Karaj Dispatch'}
                 </div>
               </div>
             </div>
@@ -101,19 +101,19 @@ export function SupportChatDrawer() {
               type="button"
               onClick={() => setChatOpen(false)}
               aria-label="Close"
-              className="inline-flex size-7 items-center justify-center rounded-full hover:bg-white/15 cursor-pointer"
+              className="inline-flex size-8 items-center justify-center rounded-[4px] hover:bg-white/15 cursor-pointer"
             >
               <X className="size-4" />
             </button>
           </div>
 
-          <div className="flex max-h-72 flex-col gap-2.5 overflow-y-auto bg-[var(--background)] p-4">
+          <div className="flex max-h-64 flex-1 flex-col gap-2.5 overflow-y-auto bg-[var(--background)] p-4 sm:max-h-72">
             {messages.map((m) => (
               <div
                 key={m.id}
-                className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs leading-6 ${
+                className={`max-w-[88%] rounded-[8px] px-3.5 py-2.5 text-xs leading-6 ${
                   m.sender === 'user'
-                    ? 'self-end bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    ? 'self-end bg-[var(--ink-action)] text-[var(--ink-action-foreground)]'
                     : 'self-start border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]'
                 }`}
               >
@@ -128,7 +128,7 @@ export function SupportChatDrawer() {
                 key={q}
                 type="button"
                 onClick={() => sendText(q)}
-                className="inline-flex h-7 items-center rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 text-[11px] whitespace-nowrap leading-none text-[var(--muted-foreground)] transition hover:border-[var(--primary)] hover:text-[var(--foreground)] cursor-pointer"
+                className="inline-flex h-8 items-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-[11px] font-medium whitespace-nowrap leading-none text-[var(--foreground)] transition hover:border-[var(--foreground)] cursor-pointer"
               >
                 <span className="btn-label">{q}</span>
               </button>
@@ -147,12 +147,12 @@ export function SupportChatDrawer() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={lang === 'fa' ? 'پرسش خود را بنویسید...' : 'Write your question...'}
-              className="h-9 flex-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 text-xs text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              className="h-10 flex-1 rounded-[4px] border border-[var(--border)] bg-[var(--background)] px-3 text-xs text-[var(--foreground)] outline-none focus:border-[var(--foreground)]"
             />
             <button
               type="submit"
               aria-label="Send"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] cursor-pointer"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-[4px] bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] cursor-pointer"
             >
               <SendArrow className="size-4" />
             </button>
@@ -160,7 +160,7 @@ export function SupportChatDrawer() {
 
           <a
             href="tel:+989127953251"
-            className="flex h-8 items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--muted)] text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            className="flex h-9 items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--surface)] text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             <Phone className="size-3" />
             <span className="tabular-nums" dir="ltr">0912 795 3251</span>

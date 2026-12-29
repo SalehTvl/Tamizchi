@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Check, Menu, Moon, Sun, X } from 'lucide-react';
+import { Check, Menu, Moon, Phone, Sun, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { SupportChatDrawer } from './SupportChatDrawer';
 import { BrandMark, ButtonLink } from './ui/Primitives';
@@ -22,18 +22,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--background)] text-[var(--foreground)]">
-      {/* Clean Minimal Consumer Header — Pure White, Generous Spacing, Rectangular Orange CTA */}
+      {/* Clean Minimal Consumer Header — Uncluttered on Mobile, Airy on Tablet & Desktop */}
       <header className="sticky top-0 z-40 border-b border-[var(--nav-edge)] bg-[var(--nav-bg)]">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-6 sm:px-6 lg:px-8">
           {/* Brand Signature */}
-          <Link to="/" className="flex shrink-0 items-center gap-2.5 text-[var(--foreground)]">
-            <span className="font-display text-[22px] font-extrabold leading-none tracking-tight whitespace-nowrap">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex shrink-0 items-center gap-2 text-[var(--foreground)] sm:gap-2.5"
+          >
+            <span className="font-display text-[20px] font-extrabold leading-none tracking-tight whitespace-nowrap sm:text-[22px]">
               {lang === 'fa' ? 'تمیزچی' : 'TAMIZCHI'}
             </span>
-            <BrandMark className="h-4 w-6 text-[var(--foreground)]" />
+            <BrandMark className="h-3.5 w-5 text-[var(--foreground)] sm:h-4 sm:w-6" />
           </Link>
 
-          {/* Primary Single-Row Navigation — Airy, Uncluttered, Zero Dividers */}
+          {/* Primary Single-Row Navigation — Desktop */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
             {navItems.map((item) => (
               <NavLink
@@ -52,13 +56,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          {/* End Actions — Rectangular Signal Orange Primary CTA */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          {/* End Actions — Clean 1-Tap Booking on Mobile, Full Controls on Tablet+ */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={toggleLang}
               title={lang === 'fa' ? 'Switch to English' : 'تغییر به فارسی'}
-              className="inline-flex h-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] px-2.5 font-mono-tech text-[11px] font-semibold leading-none text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)] cursor-pointer"
+              className="hidden sm:inline-flex h-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] px-2.5 font-mono-tech text-[11px] font-semibold leading-none text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)] cursor-pointer"
             >
               <span className="btn-label">{lang === 'fa' ? 'EN' : 'FA'}</span>
             </button>
@@ -67,12 +71,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color mode"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)] cursor-pointer"
+              className="hidden sm:inline-flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)] cursor-pointer"
             >
               {theme === 'light' ? <Moon className="size-4" /> : <Sun className="size-4" />}
             </button>
 
-            <ButtonLink to="/booking" variant="primary" size="sm" className="hidden sm:inline-flex h-10 px-5 text-[13.5px]">
+            <ButtonLink
+              to="/booking"
+              variant="primary"
+              size="sm"
+              onClick={() => setMobileMenuOpen(false)}
+              className="h-9 px-3.5 text-xs sm:h-10 sm:px-5 sm:text-[13.5px]"
+            >
               <span className="btn-label">{lang === 'fa' ? 'رزرو آنلاین' : 'Book Online'}</span>
             </ButtonLink>
 
@@ -80,53 +90,72 @@ export function Layout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="inline-flex lg:hidden size-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex lg:hidden size-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
             >
               {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile / Tablet Navigation Sheet */}
+        {/* Mobile & Tablet Navigation Drawer — Touch-Friendly 44px Targets */}
         {mobileMenuOpen && (
-          <div className="border-t border-[var(--border)] bg-[var(--card)] px-4 py-5 lg:hidden">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="border-t border-[var(--border)] bg-[var(--card)] px-4 pb-6 pt-4 shadow-[0_16px_40px_rgba(0,0,0,0.08)] lg:hidden">
+            <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Mobile navigation">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `inline-flex h-10 items-center rounded-[4px] px-3.5 text-xs font-medium whitespace-nowrap ${
+                    `inline-flex min-h-[44px] items-center rounded-[6px] px-3.5 text-[13.5px] whitespace-nowrap transition-colors ${
                       isActive
-                        ? 'bg-[var(--surface)] text-[var(--foreground)] font-bold'
-                        : 'text-[var(--muted-foreground)] hover:bg-[var(--surface)]'
+                        ? 'bg-[var(--ink-action)] text-[var(--ink-action-foreground)] font-bold'
+                        : 'bg-[var(--surface)] text-[var(--foreground)] font-medium hover:bg-[var(--border)]/60'
                     }`
                   }
                 >
                   <span className="btn-label">{lang === 'fa' ? item.fa : item.en}</span>
                 </NavLink>
               ))}
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
-              <ButtonLink
-                to="/booking"
-                variant="primary"
-                size="md"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1"
-              >
-                <span className="btn-label">{lang === 'fa' ? 'رزرو آنلاین' : 'Book Online'}</span>
-              </ButtonLink>
+            </nav>
+
+            {/* Quick Access & Mobile Utility Controls */}
+            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--border)] pt-4">
               <ButtonLink
                 to="/portal"
                 variant="outline"
                 size="md"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1"
+                className="w-full"
               >
                 <span className="btn-label">{lang === 'fa' ? 'پنل مشتری' : 'Client Portal'}</span>
               </ButtonLink>
+              <a
+                href="tel:+989127953251"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[5px] border border-[var(--border)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--foreground)] tabular-nums"
+              >
+                <Phone className="size-3.5 text-[var(--primary)]" />
+                <span dir="ltr">0912 795 3251</span>
+              </a>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-2 sm:hidden">
+              <button
+                type="button"
+                onClick={toggleLang}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] cursor-pointer"
+              >
+                {lang === 'fa' ? 'Switch to English (EN)' : 'تغییر به فارسی (FA)'}
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--background)] px-4 text-xs font-semibold text-[var(--foreground)] cursor-pointer"
+              >
+                {theme === 'light' ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
+                <span>{theme === 'light' ? (lang === 'fa' ? 'تیره' : 'Dark') : (lang === 'fa' ? 'روشن' : 'Light')}</span>
+              </button>
             </div>
           </div>
         )}
@@ -135,11 +164,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Confident Pure Black Footer */}
+      {/* Confident Pure Black Footer — Balanced Across Mobile, Tablet & Desktop */}
       {!isAdminRoute && (
-        <footer className="mt-20 bg-[#000000] text-white">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-12">
+        <footer className="mt-14 bg-[#000000] text-white sm:mt-20">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Brand Summary */}
               <div className="space-y-4 lg:col-span-3">
                 <div className="flex items-center gap-2.5 text-white">
@@ -158,7 +187,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     ? 'تمام حقوق مادی و معنوی این وب‌سایت متعلق به تمیزچی است.'
                     : 'All rights reserved © 2026 TamizChi.'}
                 </p>
-                <div className="pt-2">
+                <div className="pt-1">
                   <a
                     href="tel:+989127953251"
                     dir="ltr"
@@ -172,51 +201,51 @@ export function Layout({ children }: { children: React.ReactNode }) {
               {/* Link Columns */}
               <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6">
                 <div>
-                  <h3 className="mb-4 text-sm font-bold text-white">
+                  <h3 className="mb-3.5 text-sm font-bold text-white">
                     {lang === 'fa' ? 'تمیزچی' : 'TamizChi'}
                   </h3>
-                  <ul className="space-y-3 text-xs text-neutral-400">
-                    <li><Link to="/services" className="transition-colors hover:text-white">{lang === 'fa' ? 'خدمات تخصصی' : 'Services'}</Link></li>
-                    <li><Link to="/pricing" className="transition-colors hover:text-white">{lang === 'fa' ? 'تعرفه و محاسبه‌گر' : 'Pricing'}</Link></li>
-                    <li><Link to="/projects" className="transition-colors hover:text-white">{lang === 'fa' ? 'نمونه‌کارها' : 'Portfolio'}</Link></li>
-                    <li><Link to="/blog" className="transition-colors hover:text-white">{lang === 'fa' ? 'وبلاگ تمیزچی' : 'Journal'}</Link></li>
-                    <li><Link to="/support" className="transition-colors hover:text-white">{lang === 'fa' ? 'تماس و پشتیبانی' : 'Support'}</Link></li>
+                  <ul className="space-y-2.5 text-xs text-neutral-400">
+                    <li><Link to="/services" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'خدمات تخصصی' : 'Services'}</Link></li>
+                    <li><Link to="/pricing" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'تعرفه و محاسبه‌گر' : 'Pricing'}</Link></li>
+                    <li><Link to="/projects" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'نمونه‌کارها' : 'Portfolio'}</Link></li>
+                    <li><Link to="/blog" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'وبلاگ تمیزچی' : 'Journal'}</Link></li>
+                    <li><Link to="/support" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'تماس و پشتیبانی' : 'Support'}</Link></li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3 className="mb-4 text-sm font-bold text-white">
+                  <h3 className="mb-3.5 text-sm font-bold text-white">
                     {lang === 'fa' ? 'مشتریان' : 'Clients'}
                   </h3>
-                  <ul className="space-y-3 text-xs text-neutral-400">
-                    <li><Link to="/booking" className="transition-colors hover:text-white">{lang === 'fa' ? 'رزرو آنلاین خدمات' : 'Book Online'}</Link></li>
-                    <li><Link to="/portal" className="transition-colors hover:text-white">{lang === 'fa' ? 'پنل مشتری و پیگیری' : 'Client Portal'}</Link></li>
-                    <li><Link to="/coverage" className="transition-colors hover:text-white">{lang === 'fa' ? 'مناطق تهران و کرج' : 'Coverage Zones'}</Link></li>
-                    <li><Link to="/reviews" className="transition-colors hover:text-white">{lang === 'fa' ? 'نظرات مشتریان' : 'Client Reviews'}</Link></li>
+                  <ul className="space-y-2.5 text-xs text-neutral-400">
+                    <li><Link to="/booking" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'رزرو آنلاین خدمات' : 'Book Online'}</Link></li>
+                    <li><Link to="/portal" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'پنل مشتری و پیگیری' : 'Client Portal'}</Link></li>
+                    <li><Link to="/coverage" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'مناطق تهران و کرج' : 'Coverage Zones'}</Link></li>
+                    <li><Link to="/reviews" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'نظرات مشتریان' : 'Client Reviews'}</Link></li>
                   </ul>
                 </div>
 
-                <div>
-                  <h3 className="mb-4 text-sm font-bold text-white">
+                <div className="col-span-2 sm:col-span-1">
+                  <h3 className="mb-3.5 text-sm font-bold text-white">
                     {lang === 'fa' ? 'کسب‌وکارها' : 'Business'}
                   </h3>
-                  <ul className="space-y-3 text-xs text-neutral-400">
-                    <li><Link to="/services" className="transition-colors hover:text-white">{lang === 'fa' ? 'قرارداد هتل‌ها و دفاتر' : 'Hotels & Offices'}</Link></li>
-                    <li><Link to="/admin" className="transition-colors hover:text-white">{lang === 'fa' ? 'پنل مدیریت کسب‌وکار' : 'Business Panel'}</Link></li>
-                    <li><a href="mailto:tamizchi1400@gmail.com" className="transition-colors hover:text-white">tamizchi1400@gmail.com</a></li>
+                  <ul className="space-y-2.5 text-xs text-neutral-400">
+                    <li><Link to="/services" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'قرارداد هتل‌ها و دفاتر' : 'Hotels & Offices'}</Link></li>
+                    <li><Link to="/admin" className="inline-block py-0.5 transition-colors hover:text-white">{lang === 'fa' ? 'پنل مدیریت کسب‌وکار' : 'Business Panel'}</Link></li>
+                    <li><a href="mailto:tamizchi1400@gmail.com" className="inline-block py-0.5 transition-colors hover:text-white">tamizchi1400@gmail.com</a></li>
                   </ul>
                 </div>
               </div>
 
               {/* Clean White Trust Guarantee Plaques */}
-              <div className="flex items-start gap-3 lg:col-span-3 lg:justify-end">
-                <div className="flex h-32 w-28 flex-col items-center justify-center rounded-[8px] bg-white p-3 text-center text-[#111111]">
+              <div className="grid grid-cols-2 gap-3 sm:max-w-xs lg:col-span-3 lg:max-w-none lg:justify-end">
+                <div className="flex h-28 flex-col items-center justify-center rounded-[8px] bg-white p-3 text-center text-[#111111] sm:h-32">
                   <span className="font-display text-2xl font-extrabold tabular-nums">۴۸</span>
                   <span className="mt-1 text-[11px] font-bold leading-4">
                     {lang === 'fa' ? 'ساعت ضمانت کتبی کیفیت' : 'Hour Re-Clean Guarantee'}
                   </span>
                 </div>
-                <div className="flex h-32 w-28 flex-col items-center justify-center rounded-[8px] bg-white p-3 text-center text-[#111111]">
+                <div className="flex h-28 flex-col items-center justify-center rounded-[8px] bg-white p-3 text-center text-[#111111] sm:h-32">
                   <span className="font-display text-2xl font-extrabold tabular-nums">۱۰۰٪</span>
                   <span className="mt-1 text-[11px] font-bold leading-4">
                     {lang === 'fa' ? 'پرداخت پس از تأیید رضایت' : 'Pay After Inspection'}
@@ -230,7 +259,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Clean Minimal Toast */}
       {toastMessage && (
-        <div className="fixed bottom-5 start-5 z-50 inline-flex items-center gap-2.5 rounded-[4px] bg-[var(--foreground)] px-4 py-2.5 text-xs font-medium text-[var(--background)]">
+        <div className="fixed bottom-4 start-4 z-50 inline-flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-[5px] bg-[var(--foreground)] px-4 py-2.5 text-xs font-medium text-[var(--background)] sm:bottom-5 sm:start-5">
           <Check className="size-3.5 shrink-0" />
           <span>{toastMessage}</span>
         </div>
