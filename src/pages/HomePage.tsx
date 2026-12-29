@@ -53,7 +53,7 @@ export function HomePage() {
       rate: `${formatCurrency(sofaPrice, lang)} / ${lang === 'fa' ? 'نشیمن' : 'seat'}`,
       dryFa: 'خشک شدن ۴ تا ۶ ساعت',
       dryEn: '4–6 hr dry window',
-      image: '/images/hero-sofa.jpg',
+      image: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
     },
     {
       numFa: '۰۲',
@@ -69,7 +69,7 @@ export function HomePage() {
       rate: `${formatCurrency(handwovenPrice, lang)} / ${lang === 'fa' ? 'متر دستباف' : 'm² handwoven'}`,
       dryFa: 'تثبیت رنگ ۱۰۰٪',
       dryEn: '100% dye-safe protocol',
-      image: '/images/service-rug.jpg',
+      image: `${import.meta.env.BASE_URL}images/service-rug.jpg`,
     },
     {
       numFa: '۰۳',
@@ -85,7 +85,7 @@ export function HomePage() {
       rate: `${formatCurrency(mattressPrice, lang)} / ${lang === 'fa' ? 'دونفره' : 'double'}`,
       dryFa: 'آماده خواب در همان روز',
       dryEn: 'Ready by evening',
-      image: '/images/service-mattress.jpg',
+      image: `${import.meta.env.BASE_URL}images/service-mattress.jpg`,
     },
     {
       numFa: '۰۴',
@@ -101,7 +101,7 @@ export function HomePage() {
       rate: `${formatCurrency(moquettePrice, lang)} / ${lang === 'fa' ? 'متر مربع' : 'm²'}`,
       dryFa: '۱۵٪ تخفیف بالای ۲۰۰ متر',
       dryEn: '15% discount > 200 m²',
-      image: '/images/hero-sofa.jpg',
+      image: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
     },
   ];
 
@@ -266,7 +266,7 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-[20px]">
                 <img
-                  src="/images/service-rug.jpg"
+                  src={`${import.meta.env.BASE_URL}images/service-rug.jpg`}
                   alt={lang === 'fa' ? 'خدمات شست‌وشوی سازمانی و هتل‌ها' : 'Commercial & hospitality fabric care'}
                   className="aspect-[16/11] w-full object-cover"
                 />
@@ -321,13 +321,13 @@ export function HomePage() {
           </div>
 
           <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--card)] lg:col-span-7">
-            <img src="/images/hero-sofa.jpg" alt="After restoration" className="h-full w-full object-cover" />
+            <img src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`} alt="After restoration" className="h-full w-full object-cover" />
             <div
               className="absolute inset-0 overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
             >
               <img
-                src="/images/hero-sofa.jpg"
+                src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`}
                 alt="Before restoration"
                 className="h-full w-full object-cover brightness-[0.76] contrast-[0.92] sepia-[0.32]"
               />

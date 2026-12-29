@@ -49,7 +49,7 @@ export function SwissHero({
         <div className="relative overflow-hidden rounded-[24px] bg-[#EFECE6]">
           {/* Background Living Room Photography */}
           <img
-            src="/images/hero-sofa.jpg"
+            src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`}
             alt={
               lang === 'fa'
                 ? 'شست‌وشوی تخصصی مبل در منزل با دستگاه اکسترکشن تمیزچی'

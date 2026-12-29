@@ -29,7 +29,7 @@ export function ServicesPage() {
         'طراحی‌شده برای مبلمان راحتی، استیل، چستر، مبل‌های ال و تخت‌خواب‌شو با پارچه‌های لینن، بوکله، مخمل و شانل. استخراج همزمان رطوبت مانع نفوذ آب به اسفنج و چوب کلاف می‌شود.',
       descEn:
         'Engineered for linen, bouclé, velvet, classic wood-framed sofas, sofa beds, and dining chairs. Simultaneous vacuum recovery keeps inner foam and hardwood floors bone-dry.',
-      img: '/images/hero-sofa.jpg',
+      img: `${import.meta.env.BASE_URL}images/hero-sofa.jpg`,
       specsFa: ['شوینده آلمانی با pH خنثی و بدون سفیدکننده', 'خشک شدن کنترل‌شده ۴ تا ۶ ساعته', 'بدون جابه‌جایی مبلمان یا چکه‌ریزی روی پارکت'],
       specsEn: ['German pH-neutral non-bleaching solutions', 'Controlled 4–6 hour dry window', 'Zero furniture moving or floor moisture'],
     },
@@ -42,7 +42,7 @@ export function ServicesPage() {
         'پاک‌سازی فرش‌های نفیس دستباف، ابریشم، گل‌ابریشم، گلیم و فرش ماشینی دقیقاً در محل سکونت شما؛ همراه با تست اجباری ثبات رنگ پیش از شروع شستشو.',
       descEn:
         'Eliminate factory transport risks. Every handwoven Persian carpet undergoes a discreet colorfastness test before gentle low-moisture brushing and fringe brightening.',
-      img: '/images/service-rug.jpg',
+      img: `${import.meta.env.BASE_URL}images/service-rug.jpg`,
       specsFa: ['تست ثبات رنگ گیاهی پیش از اجرا', 'سفیدسازی و احیای ریشه‌ها در محل', 'تضمین کتبی سلامت چله و تار و پود'],
       specsEn: ['Mandatory pre-wash vegetable dye test', 'On-site fringe brightening & grooming', 'Written warp & fiber integrity guarantee'],
     },
@@ -55,7 +55,7 @@ export function ServicesPage() {
         'استخراج کامل مایت‌های گردوغبار، آلرژن‌ها، بوی رطوبت و لکه‌های زرد قدیمی از تشک‌های یک‌نفره و دونفره با مواد کاملاً ضدحساسیت.',
       descEn:
         'Removes dust mites, allergens, moisture marks, and odors from single and double mattresses using nursery-safe hypoallergenic extraction.',
-      img: '/images/service-mattress.jpg',
+      img: `${import.meta.env.BASE_URL}images/service-mattress.jpg`,
       specsFa: ['ایمن برای اتاق کودک و افراد دارای حساسیت', 'پاک‌سازی دوطرفه در کمتر از ۶۰ دقیقه', 'خشک و آماده استفاده تا شب همان روز'],
       specsEn: ['100% safe for nurseries & allergy sufferers', 'Two-sided extraction in under 60 minutes', 'Dry and ready to sleep on by evening'],
     },
