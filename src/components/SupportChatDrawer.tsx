@@ -75,11 +75,11 @@ export function SupportChatDrawer() {
           type="button"
           onClick={() => setChatOpen(true)}
           aria-label={lang === 'fa' ? 'پذیرش و گفتگوی آنلاین' : 'Open Concierge Chat'}
-          className="fixed bottom-4 end-4 z-40 inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[var(--border)] bg-[var(--card)] px-3.5 text-xs font-bold text-[var(--foreground)] whitespace-nowrap leading-none shadow-[0_6px_24px_rgba(0,0,0,0.1)] transition hover:border-[var(--foreground)] sm:bottom-5 sm:end-5 sm:px-4 cursor-pointer"
+          className="fixed bottom-4 end-4 z-40 inline-flex size-12 shrink-0 items-center justify-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] text-xs font-bold text-[var(--foreground)] whitespace-nowrap leading-none shadow-[0_6px_24px_rgba(0,0,0,0.12)] transition hover:border-[var(--foreground)] sm:bottom-5 sm:end-5 sm:h-11 sm:w-auto sm:rounded-[6px] sm:px-4 cursor-pointer"
         >
           <span className="size-2 rounded-full bg-[var(--primary)]" />
-          <MessageSquare className="size-3.5 text-[var(--foreground)]" />
-          <span className="btn-label">{lang === 'fa' ? 'مشاوره آنلاین' : 'Concierge'}</span>
+          <MessageSquare className="size-4 text-[var(--foreground)] sm:size-3.5" />
+          <span className="btn-label hidden sm:inline-block">{lang === 'fa' ? 'مشاوره آنلاین' : 'Concierge'}</span>
         </button>
       )}
 
