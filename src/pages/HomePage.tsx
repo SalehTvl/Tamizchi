@@ -125,47 +125,47 @@ export function HomePage() {
       />
 
       {/* 2. SERVICES ACCORDION SHOWCASE — Floating White Cards on Soft #F5F5F5 Band */}
-      <section className="bg-[var(--surface)] py-20 lg:py-28">
+      <section className="bg-[var(--surface)] py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
             {/* Start Column: Standalone Title + Elevated White Expandable Cards */}
-            <div className="space-y-7 lg:col-span-7">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-[2rem]">
+            <div className="space-y-5 sm:space-y-7 lg:col-span-7">
+              <h2 className="font-display text-xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-2xl lg:text-[2rem]">
                 {lang === 'fa' ? 'سرویس‌های تخصصی تمیزچی' : 'TamizChi Specialist Services'}
               </h2>
 
-              <div className="space-y-3.5">
+              <div className="space-y-3 sm:space-y-3.5">
                 {disciplines.map((d, idx) => {
                   const active = activeDiscipline === idx;
                   return (
                     <article
                       key={d.numEn}
                       onClick={() => setActiveDiscipline(idx)}
-                      className={`cursor-pointer rounded-[12px] bg-[var(--card)] px-6 py-5 transition-all ${
+                      className={`cursor-pointer rounded-[12px] bg-[var(--card)] px-4 py-4 transition-all sm:px-6 sm:py-5 ${
                         active
                           ? 'shadow-[0_6px_28px_rgba(0,0,0,0.07)] ring-1 ring-black/[0.08]'
                           : 'shadow-[0_2px_12px_rgba(0,0,0,0.035)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.06)]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="space-y-1">
-                          <h3 className="font-display text-base font-extrabold text-[var(--foreground)] sm:text-[17px]">
+                      <div className="flex items-center justify-between gap-3 sm:gap-4">
+                        <div className="min-w-0 space-y-1">
+                          <h3 className="font-display text-[15px] font-extrabold text-[var(--foreground)] sm:text-[17px]">
                             {lang === 'fa' ? d.titleFa : d.titleEn}
                           </h3>
                           {!active && (
-                            <p className="text-xs text-[var(--muted-foreground)]">
+                            <p className="text-xs leading-5 text-[var(--muted-foreground)]">
                               {lang === 'fa' ? d.subtitleFa : d.subtitleEn}
                             </p>
                           )}
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-3">
+                        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                           <span className="hidden text-xs font-bold text-[var(--foreground)] tabular-nums sm:inline-block">
                             {d.rate}
                           </span>
                           <span
                             aria-hidden="true"
-                            className={`inline-flex size-8 items-center justify-center rounded-[6px] transition-colors ${
+                            className={`inline-flex size-8 items-center justify-center rounded-[6px] transition-colors sm:size-9 ${
                               active
                                 ? 'bg-[var(--ink-action)] text-[var(--ink-action-foreground)]'
                                 : 'bg-[var(--surface)] text-[var(--foreground)]'
@@ -178,14 +178,23 @@ export function HomePage() {
 
                       {active && (
                         <div className="mt-4 space-y-4 border-t border-[var(--border)]/70 pt-4">
-                          <p className="text-[13.5px] leading-7 text-[var(--muted-foreground)]">
+                          {/* Inline Photo Preview on Mobile & Tablet (< lg) */}
+                          <div className="overflow-hidden rounded-[10px] lg:hidden">
+                            <img
+                              src={d.image}
+                              alt={lang === 'fa' ? d.titleFa : d.titleEn}
+                              className="aspect-[16/9] w-full object-cover"
+                            />
+                          </div>
+
+                          <p className="text-[13px] leading-7 text-[var(--muted-foreground)] sm:text-[13.5px]">
                             {lang === 'fa' ? d.descFa : d.descEn}
                           </p>
-                          <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <span className="text-xs font-semibold text-[var(--foreground)]">
                               {lang === 'fa' ? d.dryFa : d.dryEn} • <span className="tabular-nums text-[var(--primary)]">{d.rate}</span>
                             </span>
-                            <ButtonLink to="/booking" variant="ink" size="sm">
+                            <ButtonLink to="/booking" variant="ink" size="sm" className="w-full sm:w-auto">
                               <span className="btn-label">
                                 {lang === 'fa' ? 'رزرو این سرویس' : 'Book This Service'}
                               </span>
@@ -199,8 +208,8 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* End Column: Clean Framed Visual Showcase */}
-            <div className="lg:col-span-5">
+            {/* End Column: Clean Framed Visual Showcase (Desktop lg+) */}
+            <div className="hidden lg:col-span-5 lg:block">
               <div className="overflow-hidden rounded-[20px] bg-[var(--card)] shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
                 <img
                   src={disciplines[activeDiscipline].image}
@@ -234,28 +243,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. CLEAN 50/50 EDITORIAL SPLIT — Business & Hospitality Services (Tapsi-inspired airy atmosphere) */}
-      <section className="bg-[var(--background)] py-20 lg:py-28">
+      {/* 3. CLEAN 50/50 EDITORIAL SPLIT — Business & Hospitality Services */}
+      <section className="bg-[var(--background)] py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-6 lg:col-span-6">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-[2.1rem]">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="order-2 space-y-5 lg:order-1 lg:col-span-6 lg:space-y-6">
+              <h2 className="font-display text-xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-2xl lg:text-[2.1rem]">
                 {lang === 'fa' ? 'خدمات ویژه هتل‌ها و کسب‌وکارها' : 'Dedicated Care for Hotels & Offices'}
               </h2>
-              <p className="max-w-lg text-[14.5px] leading-8 text-[var(--muted-foreground)]">
+              <p className="max-w-lg text-[13.5px] leading-7 text-[var(--muted-foreground)] sm:text-[14.5px] sm:leading-8">
                 {lang === 'fa'
                   ? 'شما می‌توانید از امکانات سازمانی تمیزچی برای شست‌وشوی دوره‌ای مبلمان لابی، موکت‌های اداری، تالارها و خوشخواب‌های هتلی با اعزام شبانه، فاکتور رسمی و ۱۵٪ تخفیف متراژ بالا استفاده کنید.'
                   : 'Schedule overnight commercial extraction for hotel rooms, executive lounges, offices, and banquet halls with official invoicing and automatic 15% volume discounts over 200 m².'}
               </p>
-              <div className="flex flex-wrap items-center gap-5 pt-2">
-                <ButtonLink to="/booking" variant="ink" size="md">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 sm:pt-2">
+                <ButtonLink to="/booking" variant="ink" size="md" className="w-full sm:w-auto">
                   <span className="btn-label">
                     {lang === 'fa' ? 'درخواست قرارداد سازمانی' : 'Corporate Inquiry'}
                   </span>
                 </ButtonLink>
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center gap-1 text-sm font-bold text-[var(--foreground)] transition-colors hover:text-[var(--primary)]"
+                  className="inline-flex h-10 items-center justify-center gap-1 text-sm font-bold text-[var(--foreground)] transition-colors hover:text-[var(--primary)] sm:justify-start"
                 >
                   <span>{lang === 'fa' ? 'مشاهده تعرفه متراژ بالا' : 'View commercial rates'}</span>
                   <DirectionalChevron className="size-4" />
@@ -263,12 +272,12 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-[20px]">
+            <div className="order-1 lg:order-2 lg:col-span-6">
+              <div className="overflow-hidden rounded-[16px] sm:rounded-[20px]">
                 <img
                   src={`${import.meta.env.BASE_URL}images/service-rug.jpg`}
                   alt={lang === 'fa' ? 'خدمات شست‌وشوی سازمانی و هتل‌ها' : 'Commercial & hospitality fabric care'}
-                  className="aspect-[16/11] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-[16/11]"
                 />
               </div>
             </div>
@@ -277,15 +286,15 @@ export function HomePage() {
       </section>
 
       {/* 4. INTERACTIVE BEFORE / AFTER CLARITY STUDIO */}
-      <section className="border-y border-[var(--border)] bg-[var(--muted)]/45 py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+      <section className="border-y border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+          <div className="space-y-5 lg:col-span-5 lg:space-y-6">
+            <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
               {lang === 'fa'
                 ? 'تفاوت شستشوی سطحی با استخراج عمقی سه‌مرحله‌ای'
                 : 'Surface wetting vs. deep three-stage extraction'}
             </h2>
-            <p className="text-xs leading-7 text-[var(--muted-foreground)] sm:text-sm">
+            <p className="text-[13px] leading-7 text-[var(--muted-foreground)] sm:text-sm">
               {lang === 'fa'
                 ? 'در روش‌های سنتی، کف و چرک به لایه زیرین اسفنج رانده می‌شود و پس از خشک شدن دوباره به‌صورت هاله تیره برمی‌گردد. تمیزچی آلودگی را همزمان از عمق تار و پود بیرون می‌کشد.'
                 : 'Conventional shampooing pushes dissolved soil deeper into cushion foam, causing stains to wick back days later. Our simultaneous vacuum nozzle extracts soil completely.'}
@@ -303,11 +312,11 @@ export function HomePage() {
                 value={sliderPos}
                 onChange={(e) => setSliderPos(Number(e.target.value))}
                 aria-label="Compare before and after"
-                className="w-full accent-[var(--primary)] cursor-pointer"
+                className="h-6 w-full accent-[var(--primary)] cursor-pointer"
               />
             </div>
 
-            <div className="grid grid-cols-3 gap-3 border-t border-[var(--border)] pt-5 text-xs">
+            <div className="grid grid-cols-3 gap-2 border-t border-[var(--border)] pt-4 text-xs sm:gap-3 sm:pt-5">
               <div>
                 <div className="font-bold text-[var(--foreground)]">{lang === 'fa' ? 'غبارگیری خشک' : 'Dry Vacuum'}</div>
               </div>
@@ -320,7 +329,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--card)] lg:col-span-7">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] border border-[var(--border)] bg-[var(--card)] sm:rounded-[20px] lg:col-span-7">
             <img src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`} alt="After restoration" className="h-full w-full object-cover" />
             <div
               className="absolute inset-0 overflow-hidden"
@@ -336,32 +345,32 @@ export function HomePage() {
               className="pointer-events-none absolute inset-y-0 w-px bg-white/90"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/15 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wider text-neutral-900 shadow-md">
+              <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[4px] border border-black/15 bg-white px-2 py-1 text-[10px] font-bold tracking-wider text-neutral-900 shadow-md">
                 ↔
               </div>
             </div>
-            <span className="absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white">
+            <span className="absolute bottom-3 left-3 rounded-[4px] bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white">
               {lang === 'fa' ? 'قبل' : 'Before'}
             </span>
-            <span className="absolute bottom-3 right-3 rounded-full bg-[var(--primary)] px-3 py-1 text-[11px] font-medium text-[var(--primary-foreground)]">
+            <span className="absolute bottom-3 right-3 rounded-[4px] bg-[var(--primary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--primary-foreground)]">
               {lang === 'fa' ? 'بعد از تمیزچی' : 'After'}
             </span>
           </div>
         </div>
       </section>
 
-      {/* 5. GUARANTEE COMMITMENTS — Clean Neutral Surface Cards (Zero heavy orange slab, zero Roman numerals) */}
-      <section className="bg-[var(--background)] py-20">
+      {/* 5. GUARANTEE COMMITMENTS — Clean Neutral Surface Cards */}
+      <section className="bg-[var(--background)] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 max-w-2xl space-y-3">
-            <h2 className="font-display text-2xl font-extrabold leading-tight text-[var(--foreground)] sm:text-3xl">
+          <div className="mb-8 max-w-2xl space-y-3 sm:mb-10">
+            <h2 className="font-display text-xl font-extrabold leading-tight text-[var(--foreground)] sm:text-2xl lg:text-3xl">
               {lang === 'fa'
                 ? 'چهار تعهد قطعی در تمام سفارش‌های تمیزچی'
                 : 'Four non-negotiable guarantees on every visit'}
             </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {[
               {
                 titleFa: 'تسویه پس از تحویل',
@@ -388,11 +397,11 @@ export function HomePage() {
                 descEn: 'Stationed locally across all Tehran districts and Karaj with zero inter-city travel fees.',
               },
             ].map((p) => (
-              <div key={p.titleEn} className="rounded-[12px] bg-[var(--surface)] p-6">
+              <div key={p.titleEn} className="rounded-[12px] bg-[var(--surface)] p-5 sm:p-6">
                 <h3 className="font-display text-[15px] font-extrabold text-[var(--foreground)]">
                   {lang === 'fa' ? p.titleFa : p.titleEn}
                 </h3>
-                <p className="mt-2.5 text-xs leading-7 text-[var(--muted-foreground)]">
+                <p className="mt-2 text-xs leading-7 text-[var(--muted-foreground)] sm:mt-2.5">
                   {lang === 'fa' ? p.descFa : p.descEn}
                 </p>
               </div>
@@ -402,31 +411,31 @@ export function HomePage() {
       </section>
 
       {/* 6. TEHRAN & KARAJ DISPATCH LEDGER + CLIENT LETTERS */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Dispatch Table (5 cols) */}
-          <div className="space-y-5 lg:col-span-5">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <div className="space-y-4 sm:space-y-5 lg:col-span-5">
+            <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
               {lang === 'fa' ? 'پوشش مستقیم تهران و کرج' : 'Direct dispatch across Tehran & Karaj'}
             </h2>
-            <div className="divide-y divide-[var(--border)] rounded-2xl paper-panel">
+            <div className="divide-y divide-[var(--border)] rounded-[12px] paper-panel">
               {COVERAGE_ZONES.map((z) => (
-                <div key={z.id} className="flex items-center justify-between px-4 py-3.5 text-xs">
-                  <div>
+                <div key={z.id} className="flex items-center justify-between gap-3 px-4 py-3.5 text-xs">
+                  <div className="min-w-0">
                     <div className="font-bold">{lang === 'fa' ? z.regionFa : z.regionEn}</div>
-                    <div className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+                    <div className="mt-0.5 truncate text-[11px] text-[var(--muted-foreground)]">
                       {(lang === 'fa' ? z.neighborhoodsFa : z.neighborhoodsEn)
                         .slice(0, 4)
                         .join(lang === 'fa' ? '، ' : ', ')}
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[11px] font-semibold tabular-nums">
+                  <span className="shrink-0 rounded-[4px] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold tabular-nums">
                     {lang === 'fa' ? z.etaMinutes : etaEnMap[z.id] ?? '45–60 min'}
                   </span>
                 </div>
               ))}
             </div>
-            <ButtonLink to="/coverage" variant="outline" size="sm">
+            <ButtonLink to="/coverage" variant="outline" size="sm" className="w-full sm:w-auto">
               <span className="btn-label">
                 {lang === 'fa' ? 'جستجوی محله شما' : 'Search Your Neighborhood'}
               </span>
@@ -435,29 +444,27 @@ export function HomePage() {
           </div>
 
           {/* Editorial Client Voices (7 cols) */}
-          <div className="space-y-5 lg:col-span-7">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  {lang === 'fa' ? 'تجربه ثبت‌شده پس از خشک شدن کار' : 'Verified notes after inspection'}
-                </h2>
-              </div>
+          <div className="space-y-4 sm:space-y-5 lg:col-span-7">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
+                {lang === 'fa' ? 'تجربه ثبت‌شده پس از خشک شدن کار' : 'Verified notes after inspection'}
+              </h2>
               <ButtonLink to="/reviews" variant="ghost" size="sm">
                 <span className="btn-label">
-                  {lang === 'fa' ? 'همه نظرات و ثبت بازخورد' : 'All Reviews & Feedback'}
+                  {lang === 'fa' ? 'همه نظرات' : 'All Reviews'}
                 </span>
                 <DirectionalArrow className="size-3.5" />
               </ButtonLink>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5 sm:space-y-4">
               {publishedReviews.slice(0, 3).map((rev) => (
-                <blockquote key={rev.id} className="rounded-2xl p-6 paper-panel">
+                <blockquote key={rev.id} className="rounded-[12px] p-5 paper-panel sm:p-6">
                   <p className="text-xs leading-7 text-[var(--foreground)] sm:text-[13.5px]">
                     {lang === 'fa' ? `«${rev.commentFa}»` : `“${rev.commentEn}”`}
                   </p>
                   <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs">
-                    <div>
+                    <div className="min-w-0">
                       <span className="font-bold">
                         {lang === 'fa'
                           ? rev.customerName
@@ -465,12 +472,12 @@ export function HomePage() {
                             ? `Verified Client (${rev.bookingCode})`
                             : 'Verified Commercial Partner'}
                       </span>
-                      <span className="mx-2 text-[var(--muted-foreground)]">—</span>
+                      <span className="mx-1.5 text-[var(--muted-foreground)]">•</span>
                       <span className="text-[var(--muted-foreground)]">
                         {lang === 'fa' ? `${rev.zoneFa} • ${rev.serviceFa}` : `${rev.zoneEn} • ${rev.serviceEn}`}
                       </span>
                     </div>
-                    <span className="font-bold text-[var(--brass)] tabular-nums">
+                    <span className="shrink-0 font-bold text-[var(--foreground)] tabular-nums">
                       {formatNumber(rev.rating, lang)} / {lang === 'fa' ? '۵.۰' : '5.0'}
                     </span>
                   </footer>
@@ -482,35 +489,33 @@ export function HomePage() {
       </section>
 
       {/* 7. EDITORIAL JOURNAL & FAQ */}
-      <section className="mx-auto max-w-7xl space-y-20 px-4 pt-4 sm:px-6">
+      <section className="mx-auto max-w-7xl space-y-14 px-4 pt-4 sm:space-y-20 sm:px-6 lg:px-8">
         {/* Journal Trio */}
         <div>
-          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight">
-                {lang === 'fa' ? 'یادداشت‌های فنی نگهداری پارچه و فرش' : 'Technical Guides on Textile Longevity'}
-              </h2>
-            </div>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4 sm:mb-8">
+            <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl">
+              {lang === 'fa' ? 'یادداشت‌های فنی نگهداری پارچه و فرش' : 'Technical Guides on Textile Longevity'}
+            </h2>
             <Link to="/blog" className="text-xs font-bold text-[var(--primary)] hover:underline whitespace-nowrap">
               {lang === 'fa' ? 'آرشیو مقالات' : 'Read Journal'}
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BLOG_ARTICLES.map((art) => (
               <Link
                 key={art.id}
                 to={`/blog?article=${art.slug}`}
                 className="group space-y-3"
               >
-                <div className="overflow-hidden rounded-2xl border border-[var(--border)]">
+                <div className="overflow-hidden rounded-[12px] border border-[var(--border)]">
                   <img
                     src={art.image}
                     alt={lang === 'fa' ? art.titleFa : art.titleEn}
                     className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--brass)]">
+                <div className="text-[11px] font-semibold text-[var(--muted-foreground)]">
                   {lang === 'fa' ? `${art.categoryFa} • ${art.dateFa}` : `${art.categoryEn} • ${art.dateEn}`}
                 </div>
                 <h3 className="text-sm font-bold leading-6 group-hover:text-[var(--primary)]">
@@ -521,10 +526,10 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Hairline Minimalist FAQ */}
-        <div className="grid gap-10 border-t border-[var(--border)] pt-16 lg:grid-cols-12">
+        {/* Clean Responsive FAQ */}
+        <div className="grid gap-8 border-t border-[var(--border)] pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-3 lg:col-span-4">
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl">
               {lang === 'fa' ? 'پاسخ‌های شفاف پیش از رزرو' : 'Everything to know before we arrive'}
             </h2>
             <p className="text-xs leading-6 text-[var(--muted-foreground)]">

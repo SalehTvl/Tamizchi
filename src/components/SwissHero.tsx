@@ -42,12 +42,12 @@ export function SwissHero({
   return (
     <section
       aria-label={lang === 'fa' ? 'معرفی تمیزچی' : 'TamizChi Hero'}
-      className="bg-[var(--background)] pb-14 pt-6 sm:pb-16 sm:pt-8"
+      className="bg-[var(--background)] pb-10 pt-4 sm:pb-14 sm:pt-6 lg:pb-16 lg:pt-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Atmospheric Framed Hero Banner — Airy, Sunlit, Confident Modern Persian Typography */}
-        <div className="relative overflow-hidden rounded-[24px] bg-[#EFECE6]">
-          {/* Background Living Room Photography */}
+        {/* Responsive Framed Hero: Stacked Crisp Card on Mobile (< md), Atmospheric Full-Bleed Canvas on Tablet & Desktop (md+) */}
+        <div className="relative overflow-hidden rounded-[18px] bg-[#F5F4F0] sm:rounded-[24px]">
+          {/* Photo Layer: Inline Top Plate on Mobile, Full-Bleed Background on md+ */}
           <img
             src={`${import.meta.env.BASE_URL}images/hero-sofa.jpg`}
             alt={
@@ -55,26 +55,26 @@ export function SwissHero({
                 ? 'شست‌وشوی تخصصی مبل در منزل با دستگاه اکسترکشن تمیزچی'
                 : 'On-site sofa extraction in a bright sunlit living room by TamizChi'
             }
-            className="h-[460px] w-full object-cover object-left sm:h-[510px] lg:h-[550px]"
+            className="aspect-[16/10] w-full object-cover object-left md:aspect-auto md:h-[470px] lg:h-[550px]"
           />
 
-          {/* Clean Sunlit Paper Readability Fade on Start Side (Zero Purple/Blue Gradient) */}
+          {/* Sunlit Paper Readability Fade — Tablet & Desktop Only (Mobile uses clean stacked panel below image) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 hidden md:block"
             style={{
               background:
                 lang === 'fa'
-                  ? 'linear-gradient(270deg, rgba(250,249,246,0.96) 0%, rgba(250,249,246,0.86) 38%, rgba(250,249,246,0.18) 68%, rgba(250,249,246,0) 100%)'
-                  : 'linear-gradient(90deg, rgba(250,249,246,0.96) 0%, rgba(250,249,246,0.86) 38%, rgba(250,249,246,0.18) 68%, rgba(250,249,246,0) 100%)',
+                  ? 'linear-gradient(270deg, rgba(250,249,246,0.96) 0%, rgba(250,249,246,0.88) 42%, rgba(250,249,246,0.2) 72%, rgba(250,249,246,0) 100%)'
+                  : 'linear-gradient(90deg, rgba(250,249,246,0.96) 0%, rgba(250,249,246,0.88) 42%, rgba(250,249,246,0.2) 72%, rgba(250,249,246,0) 100%)',
             }}
           />
 
-          {/* Foreground Narrative & Rectangular CTAs */}
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full px-7 py-10 sm:px-12 lg:px-16">
-              <div className="max-w-xl space-y-6">
-                <h1 className="font-display text-[2rem] font-extrabold leading-[1.3] tracking-tight text-[#111111] sm:text-[2.75rem] lg:text-[3.2rem]">
+          {/* Narrative & Rectangular CTAs */}
+          <div className="md:absolute md:inset-0 md:flex md:items-center">
+            <div className="w-full px-5 py-7 sm:px-8 sm:py-9 md:px-12 lg:px-16">
+              <div className="max-w-xl space-y-4 sm:space-y-5 lg:space-y-6">
+                <h1 className="font-display text-[1.8rem] font-extrabold leading-[1.3] tracking-tight text-[#111111] sm:text-[2.35rem] md:text-[2.65rem] lg:text-[3.2rem]">
                   {lang === 'fa' ? (
                     <>
                       با تمیزچی،
@@ -90,15 +90,15 @@ export function SwissHero({
                   )}
                 </h1>
 
-                <p className="max-w-md text-[14.5px] leading-8 text-[#3a3a38] sm:text-[15.5px]">
+                <p className="max-w-md text-[13.5px] leading-7 text-[#3a3a38] sm:text-[15px] sm:leading-8">
                   {lang === 'fa'
                     ? 'مبل‌شویی، قالیشویی و شست‌وشوی خوشخواب در محل تهران و کرج؛ بدون جابه‌جایی، با تعرفه‌ی شفاف و پرداخت پس از رضایت.'
                     : 'On-site sofa, Persian rug, and mattress care across Tehran & Karaj—zero pickup hassle, upfront rates, and payment only after inspection.'}
                 </p>
 
-                {/* Crisp Rectangular Action Buttons (Jet Black Primary + Sharp Black Outline) */}
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                  <ButtonLink to="/booking" variant="ink" size="lg">
+                {/* Crisp Rectangular Action Buttons — Full-Width Side-by-Side on Mobile, Natural Width on sm+ */}
+                <div className="grid grid-cols-1 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5 sm:pt-2">
+                  <ButtonLink to="/booking" variant="ink" size="lg" className="w-full sm:w-auto">
                     <span className="btn-label">
                       {lang === 'fa' ? 'رزرو آنلاین خدمات' : 'Book On-Site Service'}
                     </span>
@@ -108,7 +108,7 @@ export function SwissHero({
                     to="/pricing"
                     variant="outline"
                     size="lg"
-                    className="border-[#111111] bg-white/75 text-[#111111] hover:bg-[#111111] hover:text-white"
+                    className="w-full border-[#111111] bg-white/85 text-[#111111] hover:bg-[#111111] hover:text-white sm:w-auto"
                   >
                     <span className="btn-label">
                       {lang === 'fa' ? 'مشاهده تعرفه‌ها' : 'View Rate Card'}
@@ -121,16 +121,16 @@ export function SwissHero({
         </div>
 
         {/* Clean Airy Key Guarantees Strip Below Hero */}
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-6">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-4 lg:grid-cols-4 lg:gap-6">
           {highlights.map((item) => (
             <div
               key={item.titleEn}
-              className="rounded-[10px] bg-[var(--surface)] px-5 py-4"
+              className="rounded-[10px] bg-[var(--surface)] px-4 py-3.5 sm:px-5 sm:py-4"
             >
-              <div className="font-display text-[15px] font-extrabold text-[var(--foreground)] tabular-nums sm:text-base">
+              <div className="font-display text-[13.5px] font-extrabold text-[var(--foreground)] tabular-nums sm:text-base">
                 {lang === 'fa' ? item.titleFa : item.titleEn}
               </div>
-              <div className="mt-1 text-xs text-[var(--muted-foreground)]">
+              <div className="mt-1 text-[11px] leading-5 text-[var(--muted-foreground)] sm:text-xs">
                 {lang === 'fa' ? item.subFa : item.subEn}
               </div>
             </div>
